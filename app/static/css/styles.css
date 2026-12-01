@@ -559,3 +559,19 @@ tbody tr:hover {
   font-size: 13px;
 }
 
+/* 
+---- Error Page CSS ----
+*/
+.error-page {
+  width: calc(100% - 32px);
+  max-width: 480px;
+  margin: 90px auto;
+  text-align: center;
+}
+
+.error-page .error-code {
+  margin: 0 0 12px;
+  color: var(--blue-light);
+  font-size: 62px;
+  font-weight: 600;
+}
