@@ -1,5 +1,7 @@
 :root {
     color-scheme: dark;
+
+    /* Main Color Variables */
     --bg: #0d0d0d0f;
     --nav-bg: #111113;
     
@@ -12,10 +14,13 @@
     --blue: #1c7cf5;
     --blue-dim: #14253c;
     --blue-light: #70aeff; 
+
+    --red: #ff6962;
    
     --primary-color: var(--blue);
     --border-color: var(--card-border);
 
+    /* Table Variables */
     --table-header-bg: #151517;
     --table-row-hover: #202025;
 }
@@ -264,36 +269,54 @@ nav.side-nav .nav-item.is-current {
 /* 
 ---- Shared Button CSS ----
 */
-.btn {
-  display: inline-block;
-  padding: 9px 14px;
+.btn, button {
+  display: inline-flex;
+  padding: 9px 13px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+
   background: var(--primary-color);
   color: #ffffff;
 
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 7px;
 
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
+  line-height: 1.4;
+
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn:hover, button:hover {
+  background: #196bd7;
 }
 
 .btn-primary {
   background: var(--primary-color);
 }
 
-.btn-primary:hover {
-  background: var(--blue-light);
-}
-
 .btn-secondary {
-  background: var(--card-bg);
+  background: #222225;
   color: var(--text);
-  border-color: var(--border-color);
+  border-color: #36363b;
 }
 
 .btn-secondary:hover {
-  color: var(--primary-color);
-  border-color: var(--primary-color);
+  background: #2a2a30;
+}
+
+.btn-danger {
+  background: #26191a;
+  color: var(--red);
+  border-color: #653230;
+}
+
+.btn-danger:hover {
+  background: #392123;
 }
 
 /*
