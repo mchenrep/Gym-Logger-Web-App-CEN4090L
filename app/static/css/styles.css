@@ -320,11 +320,7 @@ nav.side-nav .nav-item.is-current {
 }
 
 /*
----- Shared Form CSS ----
-
-Note: Some of the :not selectors may be replaced later
-with more specific CSS classes that can be added to the HTML to better 
-fit the login, template, and workout forms during front-end styling (#26) 
+---- Shared Form CSS ---- 
 */
 .stacked-form {
   display: flex;
@@ -352,30 +348,70 @@ fit the login, template, and workout forms during front-end styling (#26)
   gap: 8px;
 }
 
-/* Exclude checkboxes and radio buttons from standard input styling. */
-.stacked-form input:not([type="checkbox"]):not([type="radio"]),
-.stacked-form select,
-.stacked-form textarea {
-  background: #0f0f11;
-  color: var(--text);
-  padding: 9px 10px;
-  
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  
-  font: inherit;
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+    min-height: 40px;
+    min-width: 0;
+    max-width: 100%;
+
+    background: #111113;
+    color: var(--text);
+
+    border: 1px solid #35353a;
+    border-radius: 7px;
+
+    padding: 9px 11px;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.4;
 }
 
-.stacked-form input:not([type="checkbox"]):not([type="radio"]):focus,
-.stacked-form select:focus,
-.stacked-form textarea:focus {
-  border-color: var(--primary-color);
-  outline: none;
+input::placeholder,
+textarea::placeholder {
+    color: #777780;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary-color);
+    outline: 2px solid var(--blue-dim);
+    outline-offset: 1px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline-color: var(--blue-light);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--blue);
+    width: 16px;
+    height: 16px;
+    margin: 0;
 }
 
 .stacked-form button,
 .stacked-form .btn {
   align-self: flex-start;
+}
+
+/*
+---- Template Form CSS ----
+*/
+.stacked-form .order-input {
+  width: 4.5em;
+  display: none;
+}
+
+.stacked-form input[type="checkbox"]:checked ~ .order-input {
+  display: block;
 }
 
 /*
@@ -482,13 +518,3 @@ tbody tr:hover {
   margin: 0;
 }
 
-/*
----- Template Form CSS ----
-*/
-.stacked-form .order-input {
-  width: 4.5em;
-}
-
-.stacked-form label:not(:has(input[type="checkbox"]:checked)) .order-input {
-  display: none;
-}
