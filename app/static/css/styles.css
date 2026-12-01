@@ -517,3 +517,45 @@ tbody tr:hover {
   margin: 0;
 }
 
+/* 
+---- Authentication Page CSS ----
+*/
+.auth-card {
+  width: calc(100% - 32px);
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 26px;
+}
+
+.auth-card h1 {
+  margin: 0 0 8px;
+
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.auth-card .stacked-form {
+  margin-top: 22px;
+  gap: 16px;
+}
+
+.auth-card label {
+  font-weight: 500;
+}
+
+.auth-card input {
+  width: 100%;
+}
+
+.auth-card .btn {
+  width: 100%;
+  align-self: stretch;
+}
+
+.auth-foot {
+  margin: 16px 0 0;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+

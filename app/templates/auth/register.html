@@ -1,15 +1,17 @@
 {% extends "base.html" %}
 {% block title %}Sign Up{% endblock %}
 {% block content %}
-<div class="card">
-    <h2>Create your account</h2>
+<div class="card auth-card">
+
+    <h1>Create your account</h1>
     <form method="POST" class="stacked-form">
         <label>Username <input type="text" name="username" value="{{ username }}" required></label>
         <label>Email <input type="email" name="email" value="{{ email }}" required></label>
         <label>Password (8+ characters) <input type="password" name="password" required></label>
         <label>Confirm password <input type="password" name="confirm_password" required></label>
-        <button type="submit">Sign up</button>
+        <button type="submit" class="btn btn-primary">Sign up</button>
     </form>
-    <p>Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+    <p class="auth-foot">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+
 </div>
 {% endblock %}
