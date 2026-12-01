@@ -15,6 +15,9 @@
    
     --primary-color: var(--blue);
     --border-color: var(--card-border);
+
+    --table-header-bg: #151517;
+    --table-row-hover: #202025;
 }
 
 * {
@@ -250,11 +253,12 @@ nav.side-nav .nav-item.is-current {
 */
 .card {
   background: var(--card-bg);
-  padding: 16px 20px;
+  padding: 20px;
   margin: 16px 5px;
 
   border: 1px solid var(--border-color);
-  border-radius: 4px;
+  border-radius: 10px;
+  min-width: 0;
 }
 
 /* 
@@ -412,14 +416,31 @@ table {
 
 th,
 td {
-  padding: 12px;
   text-align: left;
   border-bottom: 1px solid var(--border-color);
 }
 
 th {
   color: var(--text-dim);
+  background: var(--table-header-bg);
+  padding: 12px 16px;
+
+  font-size: 13px;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+td {
+  padding: 14px 16px;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover {
+  background: var(--table-row-hover);
 }
 
 
