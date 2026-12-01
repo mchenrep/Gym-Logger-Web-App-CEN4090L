@@ -575,3 +575,59 @@ tbody tr:hover {
   font-size: 62px;
   font-weight: 600;
 }
+
+/*
+---- Account Page CSS ----
+*/
+.account-sections {
+  max-width: 560px;
+  margin: 24px auto 48px;
+}
+
+.account-sections .page-header {
+  margin-bottom: 24px;
+}
+
+.account-sections .page-header h1 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.account-sections .page-header p {
+  margin: 0;
+}
+
+.account-sections .card {
+  padding: 24px;
+  margin: 0 0 18px;
+}
+
+.account-sections h2 {
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.account-sections label {
+  font-weight: 500;
+}
+
+.account-sections input {
+  width: 100%;
+}
+
+.account-sections .danger-zone {
+  border-color: #583135;
+}
+
+.account-sections .danger-zone h2 {
+  color: var(--red);
+}
+
+.account-sections .danger-zone p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
