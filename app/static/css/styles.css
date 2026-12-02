@@ -989,3 +989,78 @@ tbody tr:hover {
   min-width: 320px;
   font-size: 14px;
 }
+
+/*
+---- Statistics Page CSS ----
+*/
+.statistics {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  width: calc(100% - 32px);
+  max-width: 1188px;
+  margin: 32px auto 48px;
+}
+
+.statistics .page-header {
+  margin-bottom: 10px;
+}
+
+.statistics .page-header h1 {
+  margin: 0 0 7px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.statistics .page-header p {
+  margin: 0;
+  max-width: none;
+}
+
+.statistics .card {
+  margin: 0;
+}
+
+.stats-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+
+.stats-summary h2 {
+  margin: 0 0 10px;
+  color: var(--text-dim);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.stat-value {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.stat-description {
+  margin: 6px 0 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.stats-empty {
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.stats-empty h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.stats-empty p {
+  margin: 0 0 16px;
+  color: var(--text-dim);
+  font-size: 14px;
+}
