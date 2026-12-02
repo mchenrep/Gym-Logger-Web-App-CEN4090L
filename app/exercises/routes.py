@@ -72,4 +72,13 @@ def detail(exercise_id):  # public. NOTE: anything user-specific here must check
     exercise = db.session.get(Exercise, exercise_id)
     if exercise is None:
         abort(404)
-    return render_template("exercises/details.html", exercise=exercise)
+
+    best_set = None
+    recent_sets = []
+
+    # Only retrieve exercise statistics for authenticated users
+    if current_user.is_authenticated:
+        best_set = analytics.personal_record(current_user.id, exercise_id)
+        recent_sets = analytics.exercise_history(current_user.id, exercise_id)
+
+    return render_template("exercises/details.html", exercise=exercise, best_set=best_set, recent_sets=recent_sets)

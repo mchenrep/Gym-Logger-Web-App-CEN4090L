@@ -3,61 +3,86 @@
 {% block title %}{{ exercise.name }} - Gym Logger{% endblock %}
 
 {% block content %}
-<div class="page-header">
-    <h1>{{ exercise.name }}</h1>
-    <p>{{ exercise.category }} &middot; {{ exercise.muscle_group }}</p>
-    {# logged-in users start a saved workout, guests start a guest workout (nothing saved) #}
-    {% set start_url = url_for('workouts.new_workout', exercise_id=exercise.id) if current_user.is_authenticated else url_for('guest.workout', exercise_id=exercise.id) %}
-    <a href="{{ start_url }}" class="btn btn-primary">
-        + Start a Workout With This Exercise
+<div class="exercise-detail">
+    <a class="back-link" href="{{ url_for('exercises.library') }}">
+        &larr; Back to the exercise library
     </a>
-</div>
 
-{% if not current_user.is_authenticated %}
-<section class="card">
-    <h2>Your history</h2>
-    <p><a href="{{ url_for('auth.login') }}">Log in</a> or <a href="{{ url_for('auth.register') }}">sign up</a> to see your personal record and recent sets for this exercise.</p>
-</section>
-{% else %}
-<section class="card">
-    <h2>Personal Record</h2>
+    <div class="page-header">
+        <h1>{{ exercise.name }}</h1>
+        <p>
+            {{ exercise.category }} &middot; {{ exercise.muscle_group }} &nbsp; | &nbsp;
+            {# Logged-in users start a saved workout; guests start a guest workout. #}
+            {% set start_url = url_for('workouts.new_workout', exercise_id=exercise.id) if current_user.is_authenticated else url_for('guest.workout', exercise_id=exercise.id) %}
+            <a href="{{ start_url }}">
+                Start a workout with this exercise &rarr;
+            </a>
+        </p>
+    </div>
 
-    {% if best_set %}
-        <p><strong>Weight:</strong> {{best_set.weight }}</p>
-        <p><strong>Reps:</strong> {{ best_set.reps }}</p>
-    {% else %}
-        <p>No personal record yet.</p>
-    {% endif %}
-</section>
-
-<section class="card">
-    <h2>Recent Sets</h2>
-    {% if recent_sets %}
-        <table>
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Weight</th>
-                    <th>Reps</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                {% for session, set_entry in recent_sets %}
-                    <tr>
-                        <td>{{ session.date.strftime("%b %d, %Y") }}</td>
-                        <td>{{ set_entry.weight }}</td>
-                        <td>{{ set_entry.reps }}</td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-
+    <div class="exercise-detail-grid">
+        {% if not current_user.is_authenticated %}
+            <section class="card">
+                <h2>Your history</h2>
+                <p class="exercise-stat-message">
+                    <a href="{{ url_for('auth.login') }}">Log in</a> or
+                    <a href="{{ url_for('auth.register') }}">sign up</a>
+                    to see your personal record and recent sets for this exercise.
+                </p>
+            </section>
         {% else %}
-            <p>No sets logged for this exercise yet.</p>
-        {% endif %}
-</section>
-{% endif %}
+            <section class="card record-card">
+                <div>
+                    <h2>Personal Record</h2>
+                    {% if best_set %}
+                        <div class="record-value">
+                            <span>{{ best_set.weight }} <small>lbs</small></span>
+                            <span class="record-multiplier">&times;</span>
+                            <span class="record-reps">{{ best_set.reps }} <small>reps</small></span>
+                        </div>
+                    {% else %}
+                        <p class="exercise-stat-message">No personal record yet.</p>
+                    {% endif %}
+                </div>
 
-<p><a href="{{ url_for('exercises.library') }}">Back to the exercise library</a></p>
+                {% if best_set %}
+                    <div class="record-date">
+                        <span>Date achieved</span>
+                        <strong>{{ best_set.session.date.strftime("%b %d %Y") }}</strong>
+                    </div>
+                {% endif %}
+            </section>
+
+            <section class="card recent-sets-card">
+                <h2>Recent Sets</h2>
+                {% if recent_sets %}
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Weight</th>
+                                    <th>Reps</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for session, set_entry in recent_sets %}
+                                    <tr>
+                                        <td>{{ session.date.strftime("%b %d %Y") }}</td>
+                                        <td>{{ set_entry.weight }}</td>
+                                        <td>{{ set_entry.reps }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                {% else %}
+                    <p class="exercise-stat-message">No sets logged for this exercise yet.</p>
+                {% endif %}
+            </section>
+    {% endif %}
+    </div>
+
+</div>
 {% endblock %}
