@@ -268,6 +268,56 @@ nav.side-nav .nav-item.is-current {
   line-height: 1.5;
 }
 
+.dashboard-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dashboard-section-header h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.dashboard-section-header a {
+  color: var(--blue-light);
+  font-size: 13px;
+}
+
+.dashboard-section-header a:hover {
+  text-decoration: underline;
+}
+
+.recent-workouts-table {
+  min-width: 520px;
+  font-size: 14px;
+}
+
+.workout-row {
+  cursor: pointer;
+  position: relative;
+}
+
+.workout-name {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.workout-name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.workout-row:hover .workout-name,
+.workout-name:focus-visible {
+  color: var(--blue-light);
+}
+
 /*
 ---- Shared Card CSS ----
 */
@@ -471,7 +521,6 @@ input[type="radio"] {
 /*
 ---- Shared Grid CSS ----
 */
-.dashboard-grid,
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));

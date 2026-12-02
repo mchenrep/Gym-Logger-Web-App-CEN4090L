@@ -63,32 +63,51 @@
 
 
     {% if current_user.is_authenticated %}
-    <div class="dashboard-grid">
-        <section class="card">
-            <h2>Recent Workouts</h2>
+        <section>
+            <div class="dashboard-section-header">
+                <h2>Recent Workouts</h2>
+                <a href="{{ url_for('workouts.history') }}">View History &rarr;</a>
+            </div>
+
             {% if recent_workouts %}
-                <ul>
-                    {% for workout in recent_workouts %}
-                        <li>
-                            <a href="{{ url_for('workouts.view_workout', workout_id=workout.id) }}">
-                                <strong>{{ workout.template.name if workout.template else 'Freestyle workout' }}</strong>
-                            </a>
-                            - {{ workout.date.strftime('%Y-%m-%d') }}
-                            ({{ workout.sets|length }} set{{ '' if workout.sets|length == 1 else 's' }})
-                        </li>
-                    {% endfor %}
-                </ul>
-                <p><a href="{{ url_for('workouts.history') }}">View full history</a></p>
+                <div class="card table-wrap">
+                    <table class="recent-workouts-table">
+                        <thead>
+                            <tr>
+                                <th>Workout</th>
+                                <th>Date</th>
+                                <th>Exercises</th>
+                                <th>Sets</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for workout in recent_workouts %}
+                                <tr class="workout-row">
+                                    <td>
+                                        <a class="workout-name" href="{{ url_for('workouts.view_workout', workout_id=workout.id) }}">
+                                            {{ workout.template.name if workout.template else 'Freestyle workout' }}
+                                        </a>
+                                    </td>
+                                    <td>{{ workout.date.strftime('%b %d %Y') }}</td>
+                                    <td>{{ workout.sets|map(attribute='exercise_id')|unique|list|length }}</td>
+                                    <td>{{ workout.sets|length }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
             {% else %}
-                <p>No workouts yet. Start your first one above!</p>
+                <div class="card">
+                    <p>No workouts yet. Start your first one above!</p>
+                </div>
             {% endif %}
         </section>
-
+    
         <section class="card">
             <h2>Quick Analytics</h2>
-            <p>Review your progress in the <a href="{{ url_for('workouts.stats') }}">Stats section</a>.</p>
+            <p><p>Review your progress in the <a href="{{ url_for('workouts.stats') }}">Stats section</a>.</p></p>
         </section>
-    </div>
 
 {% else %}
     <section class="card">
