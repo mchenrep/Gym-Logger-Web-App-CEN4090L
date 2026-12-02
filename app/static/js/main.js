@@ -38,15 +38,29 @@ function dataConfirm() {
 function sidebarToggle() {
     const toggle = document.getElementById('sidebar-toggle');
     const root = document.documentElement;
+    const backdrop = document.getElementById('sidebar-backdrop');
+    const smallScreen = window.matchMedia('(max-width: 720px)');
 
     if (localStorage.getItem('sidebarCollapsed') === 'true') {
         root.classList.add('sidebar-collapsed');
     }
 
     toggle.addEventListener('click', () => {
-        const collapsed = root.classList.toggle('sidebar-collapsed');
+        if (smallScreen.matches) {
+            root.classList.toggle('sidebar-open');
+        } 
+        else {
+            const collapsed = root.classList.toggle('sidebar-collapsed');
+            localStorage.setItem('sidebarCollapsed', String(collapsed));
+        }
+    });
 
-        localStorage.setItem('sidebarCollapsed', String(collapsed));
+    backdrop.addEventListener('click', () => { 
+        root.classList.remove('sidebar-open');
+    });
+
+    smallScreen.addEventListener('change', () => {
+        root.classList.remove('sidebar-open');
     });
 }
 

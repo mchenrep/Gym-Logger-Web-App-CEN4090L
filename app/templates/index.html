@@ -89,7 +89,7 @@
                                             {{ workout.template.name if workout.template else 'Freestyle workout' }}
                                         </a>
                                     </td>
-                                    <td>{{ workout.date.strftime('%b %d %Y') }}</td>
+                                    <td>{{ workout.date.strftime('%m/%d/%y') }}</td>
                                     <td>{{ workout.sets|map(attribute='exercise_id')|unique|list|length }}</td>
                                     <td>{{ workout.sets|length }}</td>
                                 </tr>
