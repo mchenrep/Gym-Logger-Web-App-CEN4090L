@@ -3,63 +3,92 @@
 {% block title %}Exercise Library - Gym Logger{% endblock %}
 
 {% block content %}
-<div class="page-header">
-    <h1>Exercise Library</h1>
-    <form method="GET" action="{{ url_for('exercises.library') }}">
-        <input 
-            type="text" 
-            id="exerciseSearch"
-            name="q"
-            value="{{ q }}"
-            placeholder="Search exercises by name..." 
-            class="search-bar",
-            style="width: 200px;"
-        >
+<div class="exercise-library">
+    <div class="page-header">
+        <h1>Exercise Library</h1>
+        <p>Browse exercises and view exercise specific performance.</p>
+    </div>
 
-        <select name="category">
-            <option value="">All Categories</option>
-                {% for category in categories %}
+    <form class="exercise-filters" method="GET" action="{{ url_for('exercises.library') }}">
+      <label class="exercise-search">Exercise
+            <input 
+                type="text" 
+                id="exerciseSearch"
+                name="q"
+                value="{{ q }}"
+                placeholder="Search exercises..." 
+            >
+        </label>
+
+        <label>Category
+            <select name="category">
+                <option value="">All Categories</option>
+                    {% for category in categories %}
+                        <option
+                            value="{{ category }}"
+                            {% if category == selected_category %}selected{% endif %}
+                        >
+                            {{ category }}
+                        </option>
+                    {% endfor %}
+            </select>
+        </label>
+
+        <label>Muscle Group
+            <select name="muscle_group">
+                <option value="">All Muscle Groups</option>
+
+                {% for muscle_group in muscle_groups %}
                     <option
-                        value="{{ category }}"
-                        {% if category == selected_category %}selected{% endif %}
+                        value="{{ muscle_group }}"
+                        {% if muscle_group == selected_muscle_group %}selected{% endif %}
                     >
-                        {{ category }}
+                        {{ muscle_group }}
                     </option>
                 {% endfor %}
-        </select>
+            </select>
+        </label>
 
-        <select name="muscle_group">
-            <option value="">All Muscle Groups</option>
-
-            {% for muscle_group in muscle_groups %}
-                <option
-                    value="{{ muscle_group }}"
-                    {% if muscle_group == selected_muscle_group %}selected{% endif %}
-                >
-                    {{ muscle_group }}
-                </option>
-            {% endfor %}
-        </select>
-
-        <button type="submit">Apply</button>
+        <button type="submit" class="btn btn-primary">Apply</button>
 
         {% if q or selected_category or selected_muscle_group %}
-            <a href="{{ url_for('exercises.library') }}">Clear</a>
+            <a href="{{ url_for('exercises.library') }}" class="btn btn-secondary">Clear</a>
         {% endif %}
     </form>
-</div>
 
-<div class="exercise-grid">
-    {% for exercise in exercises %}
-        <div class="card exercise-card">
-            <h3>
-                <a href="{{ url_for('exercises.detail', exercise_id=exercise.id) }}">{{ exercise.name }}</a>
-            </h3>
-            <p><strong>Category:</strong> {{ exercise.category }}</p>
-            <p><strong>Muscle group:</strong> {{ exercise.muscle_group }}</p>
+    {% if exercises %}
+        <div class="card table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Exercise</th>
+                        <th>Category</th>
+                        <th>Muscle Group</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for exercise in exercises %}
+                        <tr class="exercise-row">
+                            <td>
+                                <a class="exercise-name" href="{{ url_for('exercises.detail', exercise_id=exercise.id) }}">{{ exercise.name }}</a>
+                            </td>
+                            <td>{{ exercise.category }}</td>
+                            <td>{{ exercise.muscle_group }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
-    {% else %}
-        <p>No exercises found in database.</p>
-    {% endfor %}
+
+        {% else %}
+        <div class="card exercise-empty">
+            <h3>No exercises found</h3>
+            {% if q or selected_category or selected_muscle_group %}
+                <p>Try adjusting your search or filters.</p>
+            {% else %}
+                <p>There are currently no exercises available.</p>
+            {% endif %}
+        </div>
+    {% endif %}
 </div>
 {% endblock %}

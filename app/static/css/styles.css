@@ -334,7 +334,7 @@ nav.side-nav .nav-item.is-current {
   align-items: flex-start;
   gap: 6px;
 
-  color: var(--text);
+  color: #C7C7CE;
   font-size: 14px;
   font-weight: 600;
 }
@@ -457,7 +457,6 @@ input[type="radio"] {
 ---- Shared Grid CSS ----
 */
 .dashboard-grid,
-.exercise-grid,
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -483,10 +482,10 @@ th {
   background: var(--table-header-bg);
   padding: 12px 16px;
 
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.7px;
+  letter-spacing: 0.8px;
 }
 
 td {
@@ -501,6 +500,10 @@ tbody tr:hover {
   background: var(--table-row-hover);
 }
 
+.table-wrap {
+  padding: 0;
+  overflow-x: auto;
+}
 
 /*
 ---- Button Row CSS ----
@@ -630,4 +633,118 @@ tbody tr:hover {
   font-size: 14px;
   line-height: 1.5;
   color: var(--text-dim);
+}
+
+/*
+---- Exercise Library CSS ----
+*/
+.exercise-library {
+  width: calc(100% - 32px);
+  max-width: 1188px;
+  margin: 32px auto 48px;
+}
+
+.exercise-library .page-header {
+  margin-bottom: 26px;
+}
+
+.exercise-library .page-header h1 {
+  margin: 0 0 7px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.exercise-library .page-header p {
+  margin: 0;
+}
+
+.exercise-filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.exercise-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .exercise-filters label {
+    width: 100%;
+  }
+}
+
+.exercise-search {
+  flex: 1;
+  min-width: 100px;
+}
+
+.exercise-filters input,
+.exercise-filters select {
+  width: 100%;
+  font-weight: 400;
+}
+
+.exercise-filters select {
+  min-width: 150px;
+}
+
+.exercise-filters .btn {
+  min-height: 40px;
+}
+
+.exercise-library .table-wrap {
+  margin: 0;
+}
+
+.exercise-library table {
+  min-width: 520px;
+  font-size: 14px;
+}
+
+.exercise-row {
+  cursor: pointer;
+  position: relative;
+}
+
+.exercise-name {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.exercise-name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.exercise-row:hover .exercise-name,
+.exercise-name:focus-visible {
+  color: var(--blue-light);
+}
+
+.exercise-library .exercise-empty {
+  margin: 0;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.exercise-empty h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.exercise-empty p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 14px;
 }
