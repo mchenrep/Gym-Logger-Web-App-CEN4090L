@@ -636,19 +636,22 @@ tbody tr:hover {
 }
 
 /*
----- Exercise Library CSS ----
+---- Exercise Library & Detail CSS ----
 */
-.exercise-library {
+.exercise-library, 
+.exercise-detail {
   width: calc(100% - 32px);
   max-width: 1188px;
   margin: 32px auto 48px;
 }
 
-.exercise-library .page-header {
+.exercise-library .page-header,
+.exercise-detail .page-header {
   margin-bottom: 26px;
 }
 
-.exercise-library .page-header h1 {
+.exercise-library .page-header h1,
+.exercise-detail .page-header h1 {
   margin: 0 0 7px;
   font-size: 28px;
   font-weight: 600;
@@ -746,5 +749,108 @@ tbody tr:hover {
 .exercise-empty p {
   margin: 0;
   color: var(--text-dim);
+  font-size: 14px;
+}
+
+/* 
+---- Exercise Detail CSS ---- 
+*/
+.exercise-detail .back-link {
+  font-size: 13px;
+  margin-bottom: 18px;
+  display: inline-block;
+  color: var(--text-dim);
+}
+
+.exercise-detail .back-link:hover {
+  color: var(--text);
+}
+
+.exercise-detail .page-header p {
+  margin: 0;
+  max-width: none;
+}
+
+.exercise-detail .page-header a {
+  color: var(--blue-light);
+}
+
+.exercise-detail .page-header a:hover {
+  text-decoration: underline;
+}
+
+.exercise-detail-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.exercise-detail-grid .card {
+  margin: 0;
+}
+
+.exercise-detail-grid h2 {
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.record-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.record-value {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin: 0;
+  color: var(--blue-light);
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.record-value small {
+  color: var(--text-dim);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.record-multiplier {
+  color: var(--text-dim);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.record-reps {
+  color: var(--text);
+}
+
+.record-date {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.record-date strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.exercise-stat-message {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.recent-sets-card table {
+  min-width: 320px;
   font-size: 14px;
 }
