@@ -23,6 +23,9 @@
     /* Table Variables */
     --table-header-bg: #151517;
     --table-row-hover: #202025;
+
+    /* Navigation Variables */
+    --sidebar-width: 224px;
 }
 
 * {
@@ -41,130 +44,111 @@ a {
   color: var(--blue);
 }
 
-/* 
------ Shared Navigation Bar CSS -----
+/*
+---- Shared Navigation CSS ----
 */
-.navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-
-  padding: 14px 20px;
-
-  background: var(--nav-bg);
-  border-bottom: 1px solid var(--border-color);
-}
-
-.nav-brand {
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.nav-links a {
-  padding: 8px 10px;
-  color: var(--text-dim);
-  font-size: 14px;
-
-  border-radius: 6px;
-}
-
-.nav-links a:hover {
-  color: var(--primary-color);
-  background: var(--blue-dim);
-}
-
-/* 
------ Side Navigation Bar CSS ----- 
-*/
-nav.side-nav {
+.sidebar {
   position: fixed;
   top: 0;
   bottom: 0;
   left: 0;
-  width: 210px;
+  width: var(--sidebar-width);
+
   display: flex;
   flex-direction: column;
-  
+
+  padding: 24px 12px 16px;
+
   background: var(--nav-bg);
-  border-right: 1px solid var(--card-border);
-  padding: 20px 0;
+  border-right: 1px solid var(--border-color);
+
+  overflow-y: auto;
+  z-index: 10;
 }
 
-.side-nav-brand {
-  display: flex;
-  align-items: center;
-  font-weight: 700;
-  font-size: 15px;
-  padding: 0 20px 20px;
-  gap: 10px;
-}
-
-.brand-icon {
-  width: 30px;
-  height: 30px;
+.sidebar-brand {
+  padding: 0 10px 27px;
   flex-shrink: 0;
-  border-radius: 8px;
-  background: var(--blue-dim);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
 }
 
-.brand-icon svg {
-  width: 18px;
-  height: 18px;
-  stroke: var(--blue);
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.nav-label {
+  margin: 8px 12px;
+  color: var(--text-dim);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.15px;
+  text-transform: uppercase;
 }
 
-nav.side-nav .nav-item {
+.sidebar-links {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 11px 20px;
-  
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 3px;
+}
+
+.sidebar-links a {
+  padding: 10px 12px;
+
   color: var(--text-dim);
   font-size: 14px;
+  font-weight: 500;
+
+  border-radius: 7px;
 }
 
-nav.side-nav .nav-item svg {
-  width: 22px;
-  height: 22px;
-  stroke: currentColor;
-  fill: none;
-  fill-rule: evenodd;
-  clip-rule: evenodd;
-  stroke-width: 2;
-} 
-
-nav.side-nav .nav-item:hover {
-  color: var(--blue);
-  background: var(--blue-dim);
+.sidebar-links a:hover {
+  background: var(--table-row-hover);
+  color: var(--text);
 }
 
-nav.side-nav .nav-item.is-current {
-  color: var(--blue);
+.sidebar-links a.active {
   background: var(--blue-dim);
+  color: var(--blue-light);
+}
+
+.sidebar-account {
+  margin-top: auto;
+  padding-top: 24px;
 }
 
 /* 
 ---- Main Page CSS ----- 
 */
 .page-main {
-  margin-left: 200px;
-  max-width: 760px;
-  padding: 32px 40px;
+  margin-left: var(--sidebar-width);
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .sidebar-brand {
+    padding-bottom: 12px;
+  }
+
+  .sidebar-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sidebar-account {
+    margin-top: 12px;
+    padding-top: 0;
+  }
+
+  .page-main {
+    margin-left: 0;
+  }
 }
 
 .page-header h2 {
