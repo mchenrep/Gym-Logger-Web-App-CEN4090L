@@ -67,7 +67,7 @@ a {
 }
 
 .sidebar-brand {
-  padding: 0 10px 27px;
+  padding: 0 0 27px 48px;
   flex-shrink: 0;
 
   color: var(--text);
@@ -132,6 +132,29 @@ a {
   border-bottom: 1px solid var(--border-color);
 }
 
+.sidebar-toggle {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  z-index: 11;
+
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.sidebar-toggle:hover {
+  background: var(--table-row-hover);
+  color: var(--text);
+}
+
+.sidebar-toggle:focus-visible {
+  outline: 2px solid var(--blue-light);
+}
+
 .page-indicator {
   display: flex;
   align-items: center;
@@ -163,6 +186,20 @@ a {
   min-width: 0;
 }
 
+@media (width > 720px) {
+  .sidebar-collapsed .sidebar {
+    display: none;
+  }
+
+  .sidebar-collapsed .page-layout {
+    margin-left: 0;
+  }
+
+  .sidebar-collapsed .topbar {
+    padding-left: 64px;
+  }
+}
+
 @media (max-width: 720px) {
   .sidebar {
     position: static;
@@ -183,6 +220,10 @@ a {
   .sidebar-account {
     margin-top: 12px;
     padding-top: 0;
+  }
+
+  .sidebar-toggle {
+    display: none;
   }
 
   .page-layout {
@@ -675,6 +716,7 @@ tbody tr:hover {
 ---- Account Page CSS ----
 */
 .account-sections {
+  width: calc(100% - 32px);
   max-width: 560px;
   margin: 24px auto 48px;
 }

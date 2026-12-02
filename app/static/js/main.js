@@ -35,8 +35,24 @@ function dataConfirm() {
     });
 }
 
+function sidebarToggle() {
+    const toggle = document.getElementById('sidebar-toggle');
+    const root = document.documentElement;
+
+    if (localStorage.getItem('sidebarCollapsed') === 'true') {
+        root.classList.add('sidebar-collapsed');
+    }
+
+    toggle.addEventListener('click', () => {
+        const collapsed = root.classList.toggle('sidebar-collapsed');
+
+        localStorage.setItem('sidebarCollapsed', String(collapsed));
+    });
+}
+
 /* ---- Initialize JS Helpers ---- */
 document.addEventListener("DOMContentLoaded", () => {
     alertFadeOut();
     dataConfirm();
+    sidebarToggle();
 });
