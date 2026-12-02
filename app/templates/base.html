@@ -62,19 +62,29 @@
         </div>
     </aside>
 
-    <main class="container page-main">
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                <div class="flash-messages">
-                    {% for category, message in messages %}
-                        <div class="alert alert-{{ category }}">{{ message }}</div>
-                    {% endfor %}
-                </div>
-            {% endif %}
-        {% endwith %}
+    <div class="page-layout">
+        <header class="topbar">
+            <div class="page-indicator">
+                <a href="{{ url_for('index') }}">Gym Logger</a>
+                <span>/</span>
+                <strong>{{ self.title() | replace(' - Gym Logger', '') | trim }}</strong>
+            </div>
+        </header>
 
-        {% block content %}{% endblock %}
-    </main>
+        <main class="container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
 
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     {% block extra_js %}{% endblock %}

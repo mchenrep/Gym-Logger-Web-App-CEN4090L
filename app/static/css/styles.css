@@ -116,10 +116,49 @@ a {
   padding-top: 24px;
 }
 
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 64px;
+  padding: 12px 24px;
+
+  background: #0d0d0f;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.page-indicator {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.page-indicator a {
+  color: var(--text-dim);
+}
+
+.page-indicator a:hover {
+  color: var(--text);
+}
+
+.page-indicator strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
 /* 
 ---- Main Page CSS ----- 
 */
-.page-main {
+.page-layout {
   margin-left: var(--sidebar-width);
   min-width: 0;
 }
@@ -146,8 +185,13 @@ a {
     padding-top: 0;
   }
 
-  .page-main {
+  .page-layout {
     margin-left: 0;
+  }
+
+  .topbar {
+    min-height: 56px;
+    padding: 10px 16px;
   }
 }
 
