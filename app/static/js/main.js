@@ -2,7 +2,7 @@
 function alertFadeOut() {
     // Find all success and info alert messages on the page
     const flashMessages = document.querySelectorAll(
-        ".alert-success, .alert-info" // Danger/error are excluded so they stay visible
+        ".flash-messages .alert-success, .flash-messages .alert-info" // Danger/error are excluded so they stay visible
     );
 
     flashMessages.forEach((message) => {
