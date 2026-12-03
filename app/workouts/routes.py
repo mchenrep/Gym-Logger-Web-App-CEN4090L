@@ -141,6 +141,70 @@ def add_set(workout_id):
 
     return redirect(url_for("workouts.view_workout", workout_id=workout.id))
 
+
+
+@workouts_bp.route("/<int:workout_id>/delete", methods=["POST"])
+@login_required
+def delete_workout(workout_id):
+    # Only allow users to delete their own workouts.
+    workout = WorkoutSession.query.filter_by(
+        id=workout_id,
+        user_id=current_user.id
+    ).first_or_404()
+
+    # Associated sets are automatically deleted through the cascade.
+    db.session.delete(workout)
+    db.session.commit()
+
+    flash("Workout deleted successfully.", "success")
+
+    return redirect(url_for("workouts.history"))
+
+
+@workouts_bp.route("/<int:workout_id>/sets/<int:set_id>/delete", methods=["POST"])
+@login_required
+def delete_set(workout_id, set_id):
+    # Verify that the workout belongs to the current user.
+    workout = WorkoutSession.query.filter_by(
+        id=workout_id,
+        user_id=current_user.id
+    ).first_or_404()
+
+    # Verify that the set belongs to this workout.
+    set_entry = SetEntry.query.filter_by(
+        id=set_id,
+        session_id=workout.id
+    ).first_or_404()
+
+    exercise_id = set_entry.exercise_id
+
+    # Delete the selected set.
+    db.session.delete(set_entry)
+    db.session.flush()
+
+    # Renumber the remaining sets of the same exercise.
+    remaining_sets = (
+        SetEntry.query.filter_by(
+            session_id=workout.id,
+            exercise_id=exercise_id
+        )
+        .order_by(SetEntry.set_number, SetEntry.id)
+        .all()
+    )
+
+    for number, remaining_set in enumerate(remaining_sets, start=1):
+        remaining_set.set_number = number
+
+    db.session.commit()
+
+    flash("Set deleted successfully.", "success")
+
+    return redirect(
+        url_for("workouts.view_workout", workout_id=workout.id)
+    )
+
+
+
 @workouts_bp.route('/stats')
 @login_required
 def stats():

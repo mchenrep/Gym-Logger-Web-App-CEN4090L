@@ -24,6 +24,14 @@
             &middot;
             <strong>Sets:</strong> {{ workout.sets|length }}
         </p>
+
+        <form method="POST"
+              action="{{ url_for('workouts.delete_workout', workout_id=workout.id) }}"
+              data-confirm="Are you sure you want to delete this workout and all its sets?">
+            <button type="submit" class="btn btn-danger">
+                Delete Workout
+            </button>
+        </form>
     </div>
 {% else %}
     <p>No workouts logged yet. <a href="{{ url_for('workouts.new_workout') }}">Start your first one</a>.</p>
