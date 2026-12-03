@@ -102,7 +102,7 @@ def test_history_is_newest_first_and_private(client):
     client.post("/workouts/new", data={"template_id": WorkoutTemplate.query.first().id})
 
     page = client.get("/workouts/").get_data(as_text=True)
-    assert page.index("Push Day") < page.index(">\n                Workout\n")  # newer one listed first
+    assert page.index("Push Day") < page.index("Freestyle workout")  # newer one listed first
     client.get("/auth/logout")
 
     login(client, "bob")
