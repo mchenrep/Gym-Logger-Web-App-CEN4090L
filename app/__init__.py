@@ -34,8 +34,10 @@ def create_app(test_config=None):
         # Dashboard: the logged-in user's 5 most recent workouts (empty for visitors).
         from app.guest import store as guest_store
         from app.models import WorkoutSession
+        from app.workouts import analytics
 
         recent_workouts = []
+        quick_stats = None  # stays None until the user logs a workout (card shows empty state)
         if current_user.is_authenticated:
             recent_workouts = (
                 WorkoutSession.query.filter_by(user_id=current_user.id)
@@ -43,10 +45,20 @@ def create_app(test_config=None):
                 .limit(5)
                 .all()
             )
+            if recent_workouts:  # empty here means the user has no workouts at all
+                quick_stats = {
+                    "workouts_this_week": analytics.workouts_per_week(current_user.id, weeks=1)[-1][1],
+                    "total_volume": analytics.total_volume(current_user.id),
+                }
         # a guest workout that is still in the browser from before the user logged in
         # (the dashboard offers to save it to their account)
         guest_set_count = guest_store.set_count() if current_user.is_authenticated else 0
-        return render_template("index.html", recent_workouts=recent_workouts, guest_set_count=guest_set_count)
+        return render_template(
+            "index.html",
+            recent_workouts=recent_workouts,
+            quick_stats=quick_stats,
+            guest_set_count=guest_set_count,
+        )
 
     # Custom error pages
     def render_error(code, title, message):
