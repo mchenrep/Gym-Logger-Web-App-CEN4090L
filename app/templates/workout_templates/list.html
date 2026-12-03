@@ -3,26 +3,42 @@
 {% block title %}My Templates - Gym Logger{% endblock %}
 
 {% block content %}
-<div class="page-header">
-    <h1>My Templates</h1>
-    <p>Reusable routines you can start a workout from.</p>
-    <div style="margin-top: 1rem;">
+<div class="workout-templates">
+    <div class="page-header">
+        <div>
+            <h1>My Templates</h1>
+            <p>Reusable routines you can start a workout from.</p>
+        </div>
         <a href="{{ url_for('workout_templates.new_template') }}" class="btn btn-primary">+ New Template</a>
     </div>
-</div>
 
-{% for template in templates %}
-    <div class="card">
-        <h3><a href="{{ url_for('workout_templates.view_template', template_id=template.id) }}">{{ template.name }}</a></h3>
-        <p><strong>Exercises:</strong> {{ template.exercises|map(attribute='exercise.name')|join(', ') }}</p>
-        <div class="button-row">
-            <a href="{{ url_for('workout_templates.edit_template', template_id=template.id) }}" class="btn btn-secondary">Edit</a>
-            <form method="POST" action="{{ url_for('workout_templates.duplicate_template', template_id=template.id) }}">
-                <button type="submit" class="btn btn-secondary">Duplicate</button>
-            </form>
-        </div>
+    <div class="template-grid">
+        {% for template in templates %}
+            <div class="card template-card">
+                <h3>
+                    <a href="{{ url_for('workout_templates.view_template', template_id=template.id) }}">
+                        {{ template.name }}
+                    </a>
+                </h3>
+
+                <ul class="template-exercises">
+                    {% for item in template.exercises %}
+                        <li>{{ item.exercise.name }}</li>
+                    {% endfor %}
+                </ul>
+
+                <div class="button-row">
+                    <a href="{{ url_for('workout_templates.edit_template', template_id=template.id) }}" class="btn btn-secondary">Edit</a>
+                    <form method="POST" action="{{ url_for('workout_templates.duplicate_template', template_id=template.id) }}">
+                        <button type="submit" class="btn btn-secondary">Duplicate</button>
+                    </form>
+                </div>
+            </div>
+        {% else %}
+            <div class="card templates-empty">
+                <p>You don't have any templates yet. <a href="{{ url_for('workout_templates.new_template') }}">Create your first one</a>.</p>
+            </div>
+        {% endfor %}
     </div>
-{% else %}
-    <p>You don't have any templates yet. <a href="{{ url_for('workout_templates.new_template') }}">Create your first one</a>.</p>
-{% endfor %}
+</div>
 {% endblock %}

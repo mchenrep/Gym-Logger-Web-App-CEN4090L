@@ -1160,3 +1160,115 @@ tbody tr:hover {
 .personal-records .stats-empty p {
   margin: 0;
 }
+
+/*
+---- Workout Templates CSS ----
+*/
+.workout-templates {
+  width: calc(100% - 32px);
+  max-width: 1188px;
+  margin: 32px auto 48px;
+}
+
+.workout-templates .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.workout-templates .page-header h1 {
+  margin: 0 0 7px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.workout-templates .page-header p {
+  margin: 0;
+}
+
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+
+.template-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+
+  position: relative;
+  cursor: pointer;
+}
+
+.template-card h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.template-card h3 a {
+  color: var(--text);
+}
+
+.template-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.template-card:hover {
+  border-color: #414149;
+}
+
+.template-card:hover h3 a,
+.template-card h3 a:focus-visible {
+  color: var(--blue-light);
+}
+
+.template-exercises {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+
+.template-card .button-row {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+}
+
+.template-card .button-row .btn {
+  position: relative;
+  z-index: 1;
+}
+
+.templates-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.templates-empty p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.templates-empty a {
+  color: var(--blue-light);
+}
+
+.templates-empty a:hover {
+  text-decoration: underline;
+}
