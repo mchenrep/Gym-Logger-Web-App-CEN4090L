@@ -1064,3 +1064,70 @@ tbody tr:hover {
   color: var(--text-dim);
   font-size: 14px;
 }
+
+.statistics .stats-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+
+.stats-chart {
+  overflow-x: auto;
+}
+
+.stats-chart h3 {
+  margin: 0 0 5px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.stats-chart-description {
+  margin: 0 0 16px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.stats-chart-table td {
+  padding: 8px 0;
+  border: none;
+  font-size: 13px;
+}
+
+.stats-chart-table td:first-child {
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.stats-chart-table td:nth-child(2) {
+  width: 100%;
+  padding: 8px 12px;
+}
+
+.stats-chart-table td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-chart-table tbody tr:hover {
+  background: transparent;
+}
+
+.stats-chart-track {
+  height: 8px;
+  background: var(--border-color);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.stats-chart-bar {
+  height: 100%;
+  background: var(--primary-color);
+  border-radius: 5px;
+}
+
+.stats-chart-empty {
+  margin: 24px 0;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}

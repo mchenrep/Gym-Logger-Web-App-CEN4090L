@@ -29,68 +29,74 @@
             </div>
         </div>
 
-    <div class="stats-grid">
-        <div class="card">
-            <h3>Workouts per Week</h3>
-            {% set max_week = weekly_workouts|map(attribute=1)|max %}
-            <table>
-                <tbody>
-                    {% for week_start, count in weekly_workouts %}
-                    <tr>
-                        <td style="white-space: nowrap;">{{ week_start.strftime('%b %d') }}</td>
-                        <td style="width: 100%;">
-                            <div style="background: var(--primary-color); height: 0.9rem; border-radius: 4px; min-width: {{ '0' if count == 0 else '4px' }}; width: {{ (count / max_week * 100)|round|int if max_week else 0 }}%;"></div>
-                        </td>
-                        <td>{{ count }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-            <p style="color: var(--text-dim); margin: 0;">Last 8 weeks, weeks start on Monday.</p>
-        </div>
-
-        <div class="card">
-            <h3>Sets per Muscle Group</h3>
-            {% if muscle_group_sets %}
-                {% set max_sets = muscle_group_sets[0][1] %}
-                <table>
+        <div class="stats-grid">
+            <div class="card stats-chart">
+                <h3>Workouts per Week</h3>
+                <p class="stats-chart-description">Last 8 weeks, weeks start on Monday.</p>
+                
+                {% set max_week = weekly_workouts|map(attribute=1)|max %}
+                <table class="stats-chart-table">
                     <tbody>
-                        {% for group, count in muscle_group_sets %}
-                        <tr>
-                            <td style="white-space: nowrap;">{{ group }}</td>
-                            <td style="width: 100%;">
-                                <div style="background: var(--primary-color); height: 0.9rem; border-radius: 4px; width: {{ (count / max_sets * 100)|round|int }}%;"></div>
-                            </td>
-                            <td>{{ count }}</td>
-                        </tr>
+                        {% for week_start, count in weekly_workouts %}
+                            <tr>
+                                <td>{{ week_start.strftime('%b %d') }}</td>
+                                <td>
+                                    <div class="stats-chart-track">
+                                        <div class="stats-chart-bar" style="min-width: {{ '0' if count == 0 else '4px' }}; width: {{ (count / max_week * 100)|round|int if max_week else 0 }}%;"></div>
+                                    </div>
+                                </td>
+                                <td>{{ count }}</td>
+                            </tr>
                         {% endfor %}
                     </tbody>
                 </table>
-            {% else %}
-                <p>No sets logged yet. Add sets to a workout to see your muscle group split.</p>
-            {% endif %}
+            </div>
+
+            <div class="card stats-chart">
+                <h3>Sets per Muscle Group</h3>
+                <p class="stats-chart-description">All logged sets</p>
+                {% if muscle_group_sets %}
+                    {% set max_sets = muscle_group_sets[0][1] %}
+                    <table class="stats-chart-table">
+                        <tbody>
+                            {% for group, count in muscle_group_sets %}
+                                <tr>
+                                    <td>{{ group }}</td>
+                                    <td>
+                                        <div class="stats-chart-track">
+                                            <div class="stats-chart-bar" style="width: {{ (count / max_sets * 100)|round|int }}%;"></div>
+                                        </div>
+                                    </td>
+                                    <td>{{ count }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p class="stats-chart-empty">No sets logged yet. Add sets to a workout to see your muscle group split.</p>
+                {% endif %}
             </div>
         </div>
 
         <div class="card">
             <h3>Personal Records</h3>
             {% if personal_records %}
-            <p style="color: var(--text-dim);">Your heaviest set for each exercise (ties go to more reps).</p>
-            <table>
-                <thead>
-                    <tr><th>Exercise</th><th>Weight (lbs)</th><th>Reps</th><th>Date</th></tr>
-                </thead>
-                <tbody>
-                    {% for exercise, set_entry in personal_records %}
-                    <tr>
-                        <td>{{ exercise.name }}</td>
-                        <td>{{ '%g'|format(set_entry.weight) }}</td>
-                        <td>{{ set_entry.reps }}</td>
-                        <td>{{ set_entry.session.date.strftime('%Y-%m-%d') }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+                <p style="color: var(--text-dim);">Your heaviest set for each exercise (ties go to more reps).</p>
+                <table>
+                    <thead>
+                        <tr><th>Exercise</th><th>Weight (lbs)</th><th>Reps</th><th>Date</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for exercise, set_entry in personal_records %}
+                            <tr>
+                                <td>{{ exercise.name }}</td>
+                                <td>{{ '%g'|format(set_entry.weight) }}</td>
+                                <td>{{ set_entry.reps }}</td>
+                                <td>{{ set_entry.session.date.strftime('%Y-%m-%d') }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
             {% else %}
                 <p>No sets logged yet. Your heaviest set for each exercise will show up here.</p>
             {% endif %}
