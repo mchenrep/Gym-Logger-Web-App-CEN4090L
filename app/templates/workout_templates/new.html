@@ -1,46 +1,71 @@
-
 {% extends "base.html" %}
 
 {% block title %}{{ 'Edit ' ~ template.name if template else 'New Template' }} - Gym Logger{% endblock %}
 
 {% block content %}
-<div class="card">
+<div class="workout-templates workout-template-form">
     {% if template %}
-        <h2>Edit "{{ template.name }}"</h2>
+        <a class="back-link" href="{{ url_for('workout_templates.view_template', template_id=template.id) }}">&larr; Back to template</a>
     {% else %}
-        <h2>Create a workout template</h2>
+        <a class="back-link" href="{{ url_for('workout_templates.list_templates') }}">&larr; Back to my templates</a>
     {% endif %}
 
-    <form method="POST" class="stacked-form">
-        <label>Template name <input type="text" name="name" value="{{ name }}" maxlength="120" placeholder="e.g. Push Day" required></label>
-
-        <fieldset>
-            <legend>Exercises</legend>
-            <p>Select your exercises and enter a number to set their order.</p>
-
-            {% for exercise in exercises %}
-                <label>
-                    <input type="checkbox" name="exercise_ids" value="{{ exercise.id }}" {% if exercise.id in selected_ids %}checked{% endif %}>
-                    {{ exercise.name }} ({{ exercise.muscle_group }})
-                    <input type="number" name="order_{{ exercise.id }}" class="order-input" min="1" step="1" aria-label="Order for {{ exercise.name }}"
-                           value="{{ selected_ids.index(exercise.id) + 1 if exercise.id in selected_ids else '' }}">
-                </label>
-            {% else %}
-                <p>No exercises found in database. Run <code>python seed.py</code> first.</p>
-            {% endfor %}
-        </fieldset>
-
+    <div class="page-header">
         {% if template %}
-            <button type="submit">Save changes</button>
+            <h1>Edit "{{ template.name }}"</h1>
         {% else %}
-            <button type="submit">Create template</button>
+            <h1>Create a workout template</h1>
         {% endif %}
-    </form>
+    </div>
 
-    {% if template %}
-        <p><a href="{{ url_for('workout_templates.view_template', template_id=template.id) }}">Cancel</a></p>
-    {% else %}
-        <p><a href="{{ url_for('workout_templates.list_templates') }}">Back to my templates</a></p>
-    {% endif %}
+    <div class="card">
+        <form method="POST" class="stacked-form">
+            <label>
+                Template name
+                <input type="text" name="name" value="{{ name }}" maxlength="120" placeholder="e.g. Push Day" required>
+            </label>
+
+            <fieldset>
+                <legend>Exercises</legend>
+                <p>Select your exercises and enter a number to set their order.</p>
+
+                <div class="template-exercise-list">
+                    <div class="template-exercise-header">
+                        <div class="template-exercise-columns">
+                            <span></span>
+                            <span>Exercise</span>
+                            <span>Muscle Group</span>
+                        </div>
+                        <span>Order</span>
+                    </div>
+
+                    {% for exercise in exercises %}
+                        <div class="template-exercise-row">
+                            <label class="template-exercise-columns">
+                                <input type="checkbox" name="exercise_ids" value="{{ exercise.id }}" {% if exercise.id in selected_ids %}checked{% endif %}>
+                                <span>{{ exercise.name }}</span>
+                                <span class="template-exercise-muscle">{{ exercise.muscle_group }}</span>
+                            </label>
+
+                            <input type="number" name="order_{{ exercise.id }}" class="order-input" min="1" step="1" aria-label="Order for {{ exercise.name }}"
+                                   value="{{ selected_ids.index(exercise.id) + 1 if exercise.id in selected_ids else '' }}">
+                        </div>
+                    {% else %}
+                        <p class="template-exercise-empty">No exercises found in database. Run <code>python seed.py</code> first.</p>
+                    {% endfor %}
+                </div>
+            </fieldset>
+
+            <div class="button-row">
+                {% if template %}
+                    <a href="{{ url_for('workout_templates.view_template', template_id=template.id) }}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Save changes</button>
+                {% else %}
+                    <a href="{{ url_for('workout_templates.list_templates') }}" class="btn btn-secondary">Back to my templates</a>
+                    <button type="submit" class="btn btn-primary">Create template</button>
+                {% endif %}
+            </div>
+        </form>
+    </div>
 </div>
 {% endblock %}
