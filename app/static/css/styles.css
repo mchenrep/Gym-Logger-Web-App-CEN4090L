@@ -1460,3 +1460,67 @@ tbody tr:hover {
   justify-content: flex-end;
   margin: 0;
 }
+
+/*
+---- Workout History CSS ----
+*/
+.workout-history {
+  width: calc(100% - 32px);
+  max-width: 1188px;
+  margin: 32px auto 48px;
+}
+
+.workout-history .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.workout-history .page-header h1 {
+  margin: 0 0 7px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.workout-history .page-header p {
+  margin: 0;
+}
+
+.workout-history .button-row {
+  margin: 0;
+}
+
+.workout-history .card {
+  margin: 0;
+}
+
+.workout-history table {
+  min-width: 520px;
+  font-size: 14px;
+}
+
+.workout-history td:nth-child(2) {
+  white-space: nowrap;
+}
+
+.workout-history-empty {
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.workout-history-empty p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.workout-history-empty a {
+  color: var(--blue-light);
+}
+
+.workout-history-empty a:hover {
+  text-decoration: underline;
+}

@@ -3,29 +3,49 @@
 {% block title %}Workout History - Gym Logger{% endblock %}
 
 {% block content %}
-<div class="page-header">
-    <h1>Workout History</h1>
-    <div style="margin-top: 1rem;">
-        <a href="{{ url_for('workouts.new_workout') }}" class="btn btn-primary">+ Start Workout</a>
+<div class="workout-history">
+    <div class="page-header">
+        <div>
+            <h1>Workout History</h1>
+            <p>Review your previous workout sessions.</p>
+        </div>
+    <div class="button-row">
         <a href="{{ url_for('workout_templates.list_templates') }}" class="btn btn-secondary">My Templates</a>
+        <a href="{{ url_for('workouts.new_workout') }}" class="btn btn-primary">+ Start Workout</a>
     </div>
-</div>
+    </div>
 
-{% for workout in sessions %}
-    <div class="card">
-        <h3>
-            <a href="{{ url_for('workouts.view_workout', workout_id=workout.id) }}">
-                {{ workout.template.name if workout.template else 'Workout' }}
-            </a>
-        </h3>
-        <p><strong>Date:</strong> {{ workout.date.strftime('%Y-%m-%d') }}</p>
-        <p>
-            <strong>Exercises:</strong> {{ workout.sets|map(attribute='exercise_id')|unique|list|length }}
-            &middot;
-            <strong>Sets:</strong> {{ workout.sets|length }}
-        </p>
-    </div>
-{% else %}
-    <p>No workouts logged yet. <a href="{{ url_for('workouts.new_workout') }}">Start your first one</a>.</p>
-{% endfor %}
+    {% if sessions %}
+        <div class="card table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Workout</th>
+                        <th>Date</th>
+                        <th>Exercises</th>
+                        <th>Sets</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for workout in sessions %}
+                        <tr class="workout-row">
+                            <td>
+                                <a class="workout-name" href="{{ url_for('workouts.view_workout', workout_id=workout.id) }}">
+                                    {{ workout.template.name if workout.template else 'Freestyle workout' }}
+                                </a>
+                            </td>
+                            <td>{{ workout.date.strftime('%m/%d/%y') }}</td>
+                            <td>{{ workout.sets|map(attribute='exercise_id')|unique|list|length }}</td>
+                            <td>{{ workout.sets|length }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="card workout-history-empty">
+            <p>No workouts logged yet. <a href="{{ url_for('workouts.new_workout') }}">Start your first one</a>.</p>
+        </div>
+    {% endif %}
+</div>
 {% endblock %}
