@@ -44,11 +44,31 @@
         <h3>{{ exercise.name }}</h3>
         <table>
             <thead>
-                <tr><th>Set</th><th>Weight (lbs)</th><th>Reps</th></tr>
+		<tr>
+		    <th>Set</th>
+		    <th>Weight (lbs)</th>
+		    <th>Reps</th>
+		    <th>Actions</th>
+		</tr>
+
             </thead>
             <tbody>
                 {% for set_entry in sets %}
-                    <tr><td>{{ set_entry.set_number }}</td><td>{{ '%g'|format(set_entry.weight) }}</td><td>{{ set_entry.reps }}</td></tr>
+		    <tr>
+		        <td>{{ set_entry.set_number }}</td>
+        		<td>{{ '%g'|format(set_entry.weight) }}</td>
+        		<td>{{ set_entry.reps }}</td>
+       			<td>
+            		    <form method="POST"
+		                  action="{{ url_for('workouts.delete_set', workout_id=workout.id, set_id=set_entry.id) }}"
+                		  data-confirm="Are you sure you want to delete this set?">
+               			<button type="submit" class="btn btn-danger">
+                    		    Delete
+                		</button>
+            		    </form>
+        		</td>
+    		    </tr>
+
                 {% endfor %}
             </tbody>
         </table>
@@ -56,6 +76,14 @@
         <p>No sets logged yet.</p>
     {% endfor %}
 </section>
+
+<form method="POST"
+      action="{{ url_for('workouts.delete_workout', workout_id=workout.id) }}"
+      data-confirm="Are you sure you want to delete this workout and all its sets?">
+    <button type="submit" class="btn btn-danger">
+        Delete Workout
+    </button>
+</form>
 
 <p><a href="{{ url_for('workouts.history') }}">Back to workout history</a></p>
 {% endblock %}
