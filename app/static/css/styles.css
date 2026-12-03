@@ -1131,3 +1131,32 @@ tbody tr:hover {
   line-height: 1.5;
   text-align: center;
 }
+
+.stats-section-header {
+  margin-bottom: 12px;
+}
+
+.stats-section-header h2 {
+  margin: 0 0 5px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.stats-section-header p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.personal-records-table {
+  min-width: 520px;
+  font-size: 14px;
+}
+
+.personal-records-table td:last-child {
+  white-space: nowrap;
+}
+
+.personal-records .stats-empty p {
+  margin: 0;
+}

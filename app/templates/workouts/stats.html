@@ -78,29 +78,45 @@
             </div>
         </div>
 
-        <div class="card">
-            <h3>Personal Records</h3>
+        <section class="personal-records">
+            <div class="stats-section-header">
+                <h2>Personal Records</h2>
+                <p>Your heaviest set for each exercise (ties go to more reps).</p>
+            </div>
+
             {% if personal_records %}
-                <p style="color: var(--text-dim);">Your heaviest set for each exercise (ties go to more reps).</p>
-                <table>
-                    <thead>
-                        <tr><th>Exercise</th><th>Weight (lbs)</th><th>Reps</th><th>Date</th></tr>
-                    </thead>
-                    <tbody>
-                        {% for exercise, set_entry in personal_records %}
+                <div class="card table-wrap">
+                    <table class="personal-records-table">
+                        <thead>
                             <tr>
-                                <td>{{ exercise.name }}</td>
-                                <td>{{ '%g'|format(set_entry.weight) }}</td>
-                                <td>{{ set_entry.reps }}</td>
-                                <td>{{ set_entry.session.date.strftime('%Y-%m-%d') }}</td>
+                                <th>Exercise</th>
+                                <th>Weight (lbs)</th>
+                                <th>Reps</th>
+                                <th>Date</th>
                             </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            {% for exercise, set_entry in personal_records %}
+                                <tr class="exercise-row">
+                                    <td>
+                                        <a class="exercise-name" href="{{ url_for('exercises.detail', exercise_id=exercise.id) }}">
+                                            {{ exercise.name }}
+                                        </a>
+                                    </td>
+                                    <td>{{ '%g'|format(set_entry.weight) }}</td>
+                                    <td>{{ set_entry.reps }}</td>
+                                    <td>{{ set_entry.session.date.strftime('%m/%d/%y') }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
             {% else %}
-                <p>No sets logged yet. Your heaviest set for each exercise will show up here.</p>
+                <div class="card stats-empty">
+                    <p>No sets logged yet. Your heaviest set for each exercise will show up here.</p>
+                </div>
             {% endif %}
-        </div>
+        </section>
     {% endif %}
 </div>
 {% endblock %}
