@@ -53,10 +53,10 @@
                 {% endif %}
             </section>
 
-            <section class="card recent-sets-card">
+            <section class="recent-sets">
                 <h2>Recent Sets</h2>
                 {% if recent_sets %}
-                    <div class="table-wrap">
+                    <div class="card table-wrap">
                         <table>
                             <thead>
                                 <tr>
@@ -78,7 +78,9 @@
                     </div>
 
                 {% else %}
-                    <p class="exercise-stat-message">No sets logged for this exercise yet.</p>
+                    <div class="card recent-sets-empty">
+                        <p class="exercise-stat-message">No sets logged for this exercise yet.</p>
+                    </div>
                 {% endif %}
             </section>
     {% endif %}

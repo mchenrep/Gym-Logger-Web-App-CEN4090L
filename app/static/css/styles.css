@@ -1038,9 +1038,22 @@ tbody tr:hover {
   font-size: 14px;
 }
 
-.recent-sets-card table {
+.recent-sets {
+  min-width: 0;
+}
+
+.exercise-detail-grid .recent-sets h2 {
+  margin-bottom: 12px;
+}
+
+.recent-sets table {
   min-width: 320px;
   font-size: 14px;
+}
+
+.recent-sets-empty {
+  padding: 32px 20px;
+  text-align: left;
 }
 
 /*
