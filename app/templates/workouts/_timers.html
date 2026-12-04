@@ -1,0 +1,30 @@
+{# Workout + rest timers (#52). Shared by workouts/view.html and guest/workout.html.
+   Expects: started_at = when the workout started (UTC datetime)
+            timer_key  = unique per workout, so a rest countdown survives the page reload after
+                         "Add set" but never carries over into a different workout.
+   All the counting happens in the browser (workoutTimers() in static/js/main.js). #}
+<section class="card workout-timers" aria-label="Timers"
+         data-started-at="{{ started_at.strftime('%Y-%m-%dT%H:%M:%SZ') }}" data-timer-key="{{ timer_key }}">
+    <div class="timer-block">
+        <span class="timer-label">Workout time</span>
+        <span class="timer-value" id="workout-elapsed" role="timer">0:00</span>
+        <span class="timer-note">Since you started this workout</span>
+    </div>
+
+    <div class="timer-block rest-timer">
+        <span class="timer-label">Rest timer</span>
+        <span class="timer-value" id="rest-remaining" role="timer">1:30</span>
+        <span class="timer-note" id="rest-status" aria-live="polite">Starts automatically after each set you log.</span>
+
+        <div class="button-row">
+            <select id="rest-length" aria-label="Rest length">
+                {% for seconds in [30, 60, 90, 120, 180, 300] %}
+                    <option value="{{ seconds }}" {% if seconds == 90 %}selected{% endif %}>{{ '%d:%02d'|format(seconds // 60, seconds % 60) }}</option>
+                {% endfor %}
+            </select>
+            <button type="button" class="btn btn-secondary" id="rest-start">Start rest</button>
+            <button type="button" class="btn btn-secondary" id="rest-add" disabled>+15s</button>
+            <button type="button" class="btn btn-secondary" id="rest-skip" disabled>Skip</button>
+        </div>
+    </div>
+</section>

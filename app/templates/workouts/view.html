@@ -11,6 +11,12 @@
         <p>{{ workout.date.strftime('%m/%d/%y') }}</p>
     </div>
 
+    {% if timers_active %}
+        {% with started_at=workout.date, timer_key='workout-' ~ workout.id %}
+            {% include "workouts/_timers.html" %}
+        {% endwith %}
+    {% endif %}
+
     <section class="card workout-log-card">
         <h2>Log a set</h2>
 
