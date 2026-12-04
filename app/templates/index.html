@@ -10,7 +10,7 @@
             <p>Track your progress and log today's workout.</p>
         {% else %}
             <h1>Welcome to Gym Logger</h1>
-            <p>Log your workouts, build templates, and track your progress.</p> 
+            <p>Log your workouts, build templates, and track your progress.</p>
         {% endif %}
     </div>
 
@@ -61,7 +61,6 @@
         </a>
     </section>
 
-
     {% if current_user.is_authenticated %}
         <section>
             <div class="dashboard-section-header">
@@ -103,22 +102,37 @@
                 </div>
             {% endif %}
         </section>
-    
+
         <section class="card">
             <h2>Quick Analytics</h2>
-            <p><p>Review your progress in the <a href="{{ url_for('workouts.stats') }}">Stats section</a>.</p></p>
+            <p>Review your progress in the <a href="{{ url_for('workouts.stats') }}">Stats section</a>.</p>
+            {% if quick_stats %}
+                <div style="display: flex; flex-wrap: wrap; gap: 1.5rem;">
+                    <div>
+                        <p style="color: var(--text-dim); margin: 0;">Workouts this week</p>
+                        <p id="quick-workouts-week" style="font-size: 2rem; font-weight: bold; color: var(--primary-color); margin: 0.25rem 0;">{{ quick_stats.workouts_this_week }}</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-dim); margin: 0;">Total volume</p>
+                        <p id="quick-total-volume" style="font-size: 2rem; font-weight: bold; color: var(--primary-color); margin: 0.25rem 0;">{{ "{:,.0f}".format(quick_stats.total_volume) }} lbs</p>
+                    </div>
+                </div>
+                <p><a href="{{ url_for('workouts.stats') }}">See all stats</a></p>
+            {% else %}
+                <p>No stats yet. Log your first workout and your numbers will show up here.</p>
+            {% endif %}
         </section>
 
-{% else %}
-    <section class="card">
-        <h2>Get more out of Gym Logger</h2>
-        <p>Create an account to save your workouts, build reusable workout templates, and track your progress over time.</p>
+    {% else %}
+        <section class="card">
+            <h2>Get more out of Gym Logger</h2>
+            <p>Create an account to save your workouts, build reusable workout templates, and track your progress over time.</p>
 
-        <div class="button-row">
-            <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Sign Up</a>
-            <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">Log In</a>
-        </div>
-    </section>
-{% endif %}
+            <div class="button-row">
+                <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Sign Up</a>
+                <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">Log In</a>
+            </div>
+        </section>
+    {% endif %}
 </div>
 {% endblock %}
