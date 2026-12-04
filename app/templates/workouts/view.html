@@ -3,59 +3,95 @@
 {% block title %}Workout - Gym Logger{% endblock %}
 
 {% block content %}
-<div class="page-header">
-    <h1>{{ workout.template.name if workout.template else 'Workout' }}</h1>
-    <p>{{ workout.date.strftime('%Y-%m-%d') }}</p>
-</div>
+<div class="workout-detail">
+    <a class="back-link" href="{{ url_for('workouts.history') }}">&larr; Back to workout history</a>
 
-{% if template_exercises %}
-    <section class="card">
-        <h2>Checklist</h2>
-        <ul>
-            {% for item in template_exercises %}
-                <li>
-                    {% if item.exercise_id in done_ids %}&#10003; <s>{{ item.exercise.name }}</s>
-                    {% else %}&#9744; {{ item.exercise.name }}{% endif %}
-                </li>
-            {% endfor %}
-        </ul>
+    <div class="page-header">
+        <h1>{{ workout.template.name if workout.template else 'Freestyle workout' }}</h1>
+        <p>{{ workout.date.strftime('%m/%d/%y') }}</p>
+    </div>
+
+    <section class="card workout-log-card">
+        <h2>Log a set</h2>
+
+        <form method="POST" action="{{ url_for('workouts.add_set', workout_id=workout.id) }}" class="stacked-form workout-log-form">
+            <label>Exercise
+                <select name="exercise_id" required>
+                    {% for exercise in exercises %}
+                        <option value="{{ exercise.id }}" {% if exercise.id == default_exercise_id %}selected{% endif %}>{{ exercise.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <label>Weight (lbs)
+                <input type="number" name="weight" min="0" step="any" value="{{ '%g'|format(last_set.weight) if last_set else '' }}" required>
+            </label>
+
+            <label>Reps
+                <input type="number" name="reps" min="1" step="1" value="{{ last_set.reps if last_set else '' }}" required>
+            </label>
+
+            <button type="submit" class="btn btn-primary">Add set</button>
+        </form>
     </section>
-{% endif %}
 
-<section class="card">
-    <h2>Log a set</h2>
-    <form method="POST" action="{{ url_for('workouts.add_set', workout_id=workout.id) }}" class="stacked-form">
-        <label>Exercise
-            <select name="exercise_id" required>
-                {% for exercise in exercises %}
-                    <option value="{{ exercise.id }}" {% if exercise.id == default_exercise_id %}selected{% endif %}>{{ exercise.name }}</option>
-                {% endfor %}
-            </select>
-        </label>
-        <label>Weight (lbs) <input type="number" name="weight" min="0" step="any" value="{{ '%g'|format(last_set.weight) if last_set else '' }}" required></label>
-        <label>Reps <input type="number" name="reps" min="1" step="1" value="{{ last_set.reps if last_set else '' }}" required></label>
-        <button type="submit">Add set</button>
-    </form>
-</section>
+    <div class="workout-detail-grid{% if template_exercises %} has-checklist{% endif %}">
+        <section class="workout-sets">
+            <h2>Sets</h2>
 
-<section class="card">
-    <h2>Sets</h2>
-    {% for exercise, sets in sets_by_exercise.items() %}
-        <h3>{{ exercise.name }}</h3>
-        <table>
-            <thead>
-                <tr><th>Set</th><th>Weight (lbs)</th><th>Reps</th></tr>
-            </thead>
-            <tbody>
-                {% for set_entry in sets %}
-                    <tr><td>{{ set_entry.set_number }}</td><td>{{ '%g'|format(set_entry.weight) }}</td><td>{{ set_entry.reps }}</td></tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    {% else %}
-        <p>No sets logged yet.</p>
-    {% endfor %}
-</section>
+            {% for exercise, sets in sets_by_exercise.items() %}
+                <div class="card workout-set-card">
+                    <h3>{{ exercise.name }}</h3>
 
-<p><a href="{{ url_for('workouts.history') }}">Back to workout history</a></p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Set</th>
+                                    <th>Weight (lbs)</th>
+                                    <th>Reps</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for set_entry in sets %}
+                                    <tr>
+                                        <td>{{ set_entry.set_number }}</td>
+                                        <td>{{ '%g'|format(set_entry.weight) }}</td>
+                                        <td>{{ set_entry.reps }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            {% else %}
+                <div class="card workout-sets-empty">
+                    <p>No sets logged yet.</p>
+                </div>
+            {% endfor %}
+        </section>
+
+        {% if template_exercises %}
+            <section class="workout-checklist">
+                <h2>Checklist</h2>
+
+                <div class="card">
+                    <ul>
+                        {% for item in template_exercises %}
+                            <li{% if item.exercise_id in done_ids %} class="completed"{% endif %}>
+                                {% if item.exercise_id in done_ids %}
+                                    <span class="checklist-status">&#10003;</span>
+                                    <s>{{ item.exercise.name }}</s>
+                                {% else %}
+                                    <span class="checklist-status">&#9744;</span>
+                                    <span>{{ item.exercise.name }}</span>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </section>
+        {% endif %}
+    </div>
+</div>
 {% endblock %}

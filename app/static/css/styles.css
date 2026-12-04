@@ -893,7 +893,8 @@ tbody tr:hover {
 .exercise-detail .back-link,
 .template-detail .back-link,
 .workout-template-form .back-link,
-.start-workout .back-link {
+.start-workout .back-link,
+.workout-detail .back-link {
   font-size: 13px;
   margin-bottom: 18px;
   display: inline-block;
@@ -903,7 +904,8 @@ tbody tr:hover {
 .exercise-detail .back-link:hover,
 .template-detail .back-link:hover,
 .workout-template-form .back-link:hover,
-.start-workout .back-link:hover {
+.start-workout .back-link:hover,
+.workout-detail .back-link:hover {
   color: var(--text);
 }
 
@@ -1585,4 +1587,178 @@ tbody tr:hover {
 
 .start-workout-footer a:hover {
   text-decoration: underline;
+}
+
+/*
+---- Workout Detail CSS ----
+*/
+.workout-detail {
+  width: calc(100% - 32px);
+  max-width: 1188px;
+  margin: 32px auto 48px;
+}
+
+.workout-detail .page-header {
+  margin-bottom: 26px;
+}
+
+.workout-detail .page-header h1 {
+  margin: 0 0 7px;
+  font-size: 28px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.workout-detail .page-header p {
+  margin: 0;
+}
+
+.workout-detail .card {
+  margin: 0;
+}
+
+.workout-detail h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* Log a set form */
+.workout-log-form {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 0.65fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.workout-log-form label {
+  min-width: 0;
+}
+
+.workout-log-form select,
+.workout-log-form input {
+  width: 100%;
+  font-weight: 400;
+}
+
+.workout-log-form .btn {
+  align-self: end;
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+/* Sets and checklist layout */
+.workout-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.workout-detail-grid.has-checklist {
+  grid-template-columns: minmax(0, 2.6fr) minmax(220px, 1fr);
+}
+
+.workout-sets,
+.workout-checklist {
+  min-width: 0;
+}
+
+/* Logged sets */
+.workout-detail .workout-set-card {
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.workout-set-card:last-child {
+  margin-bottom: 0;
+}
+
+.workout-set-card h3 {
+  margin: 0;
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.workout-set-card table {
+  min-width: 270px;
+  font-size: 14px;
+}
+
+.workout-set-card th {
+  white-space: nowrap;
+}
+
+.workout-sets-empty {
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.workout-sets-empty p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+/* Template checklist */
+.workout-checklist ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.workout-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.workout-checklist li:first-child {
+  padding-top: 0;
+}
+
+.workout-checklist li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.checklist-status {
+  flex-shrink: 0;
+  color: var(--text-dim);
+  font-size: 17px;
+  line-height: 1;
+}
+
+.workout-checklist .completed {
+  color: var(--text-dim);
+}
+
+.workout-checklist .completed .checklist-status {
+  color: #30d158;
+}
+
+/* Responsive workout layout */
+@media (max-width: 960px) {
+  .workout-log-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workout-log-form label:first-child,
+  .workout-log-form .btn {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .workout-detail-grid.has-checklist {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
