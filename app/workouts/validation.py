@@ -39,3 +39,18 @@ def validate_set(form, max_weight=None, max_reps=None):
         return None, None, None, f"Reps must be {max_reps} or less."
 
     return exercise_id, weight, reps, None
+
+
+NOTE_MAX_LENGTH = 1000  # characters per note (#53)
+
+def read_note(form):
+    """Check the "note" box of a notes form (#53), shared by workout notes and exercise notes.
+
+    Returns (text, error). text is "" when the box was emptied, which means "remove the note".
+    """
+    text = form.get("note", "").strip()
+
+    if len(text) > NOTE_MAX_LENGTH:
+        return None, f"Notes must be {NOTE_MAX_LENGTH} characters or less."
+
+    return text, None

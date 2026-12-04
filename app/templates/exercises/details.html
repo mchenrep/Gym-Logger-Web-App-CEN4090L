@@ -53,6 +53,17 @@
                 {% endif %}
             </section>
 
+            {# #53: my own note on this exercise, also shown on the workout page when I log it #}
+            <section class="card exercise-notes" id="notes">
+                <h2>My Notes</h2>
+
+                <form method="POST" action="{{ url_for('exercises.save_note', exercise_id=exercise.id) }}" class="note-form">
+                    <textarea name="note" rows="3" maxlength="{{ note_max_length }}" aria-label="My notes for {{ exercise.name }}"
+                              placeholder="ex: Seat on notch 4, keep elbows tucked">{{ note.text if note else '' }}</textarea>
+                    <button type="submit" class="btn btn-secondary">Save notes</button>
+                </form>
+            </section>
+
             <section class="recent-sets">
                 <h2>Recent Sets</h2>
                 {% if recent_sets %}

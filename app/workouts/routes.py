@@ -14,8 +14,9 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_login import login_required, current_user
 
 from app import db
-from app.models import Exercise, WorkoutSession, WorkoutTemplate, SetEntry
+from app.models import Exercise, WorkoutSession, WorkoutTemplate, SetEntry, SessionNote, ExerciseNote
 from app.workouts import analytics
+from app.workouts.validation import read_note, NOTE_MAX_LENGTH
 
 workouts_bp = Blueprint("workouts", __name__, url_prefix="/workouts")
 
@@ -85,6 +86,15 @@ def view_workout(workout_id):
     for set_entry in workout.sets:
         sets_by_exercise.setdefault(set_entry.exercise, []).append(set_entry)
 
+    # #53: the user's own notes for the exercises in this workout, shown under each exercise's sets
+    exercise_notes = {
+        note.exercise_id: note
+        for note in ExerciseNote.query.filter(
+            ExerciseNote.user_id == current_user.id,
+            ExerciseNote.exercise_id.in_([exercise.id for exercise in sets_by_exercise]),
+        )
+    }
+
     # template checklist: an exercise counts as done once it has at least one set
     template_exercises = workout.template.exercises if workout.template else []
     done_ids = {set_entry.exercise_id for set_entry in workout.sets}
@@ -108,6 +118,8 @@ def view_workout(workout_id):
     return render_template(
         "workouts/view.html",
         workout=workout,
+        exercise_notes=exercise_notes,
+        note_max_length=NOTE_MAX_LENGTH,
         exercises=exercises,
         sets_by_exercise=sets_by_exercise,
         template_exercises=template_exercises,
@@ -148,6 +160,28 @@ def add_set(workout_id):
     db.session.add(set_entry)
     db.session.commit()
 
+    return redirect(url_for("workouts.view_workout", workout_id=workout.id))
+
+@workouts_bp.route("/<int:workout_id>/note", methods=["POST"])
+@login_required
+def save_note(workout_id):
+    # #53: add, change or remove (empty box) the note on one of my workouts
+    workout = WorkoutSession.query.filter_by(id=workout_id, user_id=current_user.id).first_or_404()
+
+    text, error = read_note(request.form)
+    if error:
+        flash(error, "danger")
+    elif text:
+        if workout.note is None:
+            workout.note = SessionNote(text=text)
+        else:
+            workout.note.text = text
+        flash("Workout note saved.", "success")
+    elif workout.note is not None:
+        workout.note = None  # delete-orphan removes the old note
+        flash("Workout note removed.", "info")
+
+    db.session.commit()
     return redirect(url_for("workouts.view_workout", workout_id=workout.id))
 
 @workouts_bp.route('/stats')

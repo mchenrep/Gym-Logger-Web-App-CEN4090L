@@ -96,3 +96,35 @@ class SetEntry(db.Model):
     reps = db.Column(db.Integer, nullable=False)
 
     exercise = db.relationship("Exercise")
+
+
+# #53: Store notes in separate tables so existing databases don't need migrations.
+# Backrefs provide access to notes and delete them with their workout or account.
+
+class SessionNote(db.Model):
+    """A note on one logged workout, ex: 'Felt strong today, short on sleep'."""
+
+    __tablename__ = "session_notes"
+
+    id = db.Column(db.Integer, primary_key=True)
+    session_id = db.Column(db.Integer, db.ForeignKey("workout_sessions.id"), nullable=False, unique=True)
+    text = db.Column(db.Text, nullable=False)
+
+    session = db.relationship(
+        "WorkoutSession", backref=db.backref("note", uselist=False, cascade="all, delete-orphan"),
+    )
+
+
+class ExerciseNote(db.Model):
+    """A user's own note on an exercise that stays across workouts, ex: 'Seat on notch 4'."""
+
+    __tablename__ = "exercise_notes"
+    __table_args__ = (db.UniqueConstraint("user_id", "exercise_id"),)  # one note per user per exercise
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    exercise_id = db.Column(db.Integer, db.ForeignKey("exercises.id"), nullable=False)
+    text = db.Column(db.Text, nullable=False)
+
+    user = db.relationship("User", backref=db.backref("exercise_notes", cascade="all, delete-orphan"))
+    exercise = db.relationship("Exercise")

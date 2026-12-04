@@ -69,6 +69,24 @@
                             </tbody>
                         </table>
                     </div>
+
+                    {# #53: my note on this exercise (kept across workouts, also on the exercise's page) #}
+                    {% set note = exercise_notes.get(exercise.id) %}
+                    <div class="exercise-note">
+                        {% if note %}
+                            <p class="note-text">{{ note.text }}</p>
+                        {% endif %}
+
+                        <details>
+                            <summary>{{ 'Edit note' if note else 'Add a note for this exercise' }}</summary>
+                            <form method="POST" action="{{ url_for('exercises.save_note', exercise_id=exercise.id) }}" class="note-form">
+                                <input type="hidden" name="workout_id" value="{{ workout.id }}">
+                                <textarea name="note" rows="2" maxlength="{{ note_max_length }}" aria-label="Note for {{ exercise.name }}"
+                                          placeholder="ex: Seat on notch 4">{{ note.text if note else '' }}</textarea>
+                                <button type="submit" class="btn btn-secondary">Save note</button>
+                            </form>
+                        </details>
+                    </div>
                 </div>
             {% else %}
                 <div class="card workout-sets-empty">
@@ -99,5 +117,16 @@
             </section>
         {% endif %}
     </div>
+
+    {# #53: a note on this whole workout. Saving an empty box removes the note. #}
+    <section class="card workout-notes">
+        <h2>Workout notes</h2>
+
+        <form method="POST" action="{{ url_for('workouts.save_note', workout_id=workout.id) }}" class="note-form">
+            <textarea name="note" rows="3" maxlength="{{ note_max_length }}" aria-label="Workout notes"
+                      placeholder="How did it go? Anything to remember next time?">{{ workout.note.text if workout.note else '' }}</textarea>
+            <button type="submit" class="btn btn-secondary">Save notes</button>
+        </form>
+    </section>
 </div>
 {% endblock %}
