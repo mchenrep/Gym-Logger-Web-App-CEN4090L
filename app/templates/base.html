@@ -8,41 +8,95 @@
     {% block extra_css %}{% endblock %}
 </head>
 <body>
-    <nav class="navbar">
-        <a href="{{ url_for('index') }}" class="nav-brand">🏋️ Gym Logger</a>
-        <div class="nav-links">
-            <a href="{{ url_for('index') }}">Home</a>
-            {# these pages need an account, so guests don't get links that would just bounce them to the login page #}
-            {% if current_user.is_authenticated %}
-                <a href="{{ url_for('workout_templates.list_templates') }}">Templates</a>
-                <a href="{{ url_for('workouts.history') }}">Workouts</a>
-                <a href="{{ url_for('workouts.stats') }}">Stats</a>
-            {% endif %}
-            <a href="{{ url_for('exercises.library') }}">Exercises</a>
-            {% if current_user.is_authenticated %}
-                <a href="{{ url_for('auth.profile') }}">Account</a>
-                <a href="{{ url_for('auth.logout') }}">Logout</a>
-            {% else %}
-                <a href="{{ url_for('guest.workout') }}">Guest Workout</a>
-                <a href="{{ url_for('auth.login') }}">Login</a>
-                <a href="{{ url_for('auth.register') }}">Sign Up</a>
-            {% endif %}
+    {% set endpoint = request.endpoint or '' %}
+
+    {% if current_user.is_authenticated %}
+        {% set nav_items = [
+            ('index', 'Dashboard', endpoint == 'index'),
+            ('workouts.history', 'Workout History', endpoint.startswith('workouts.') and endpoint != 'workouts.stats'),
+            ('workout_templates.list_templates', 'Workout Templates', endpoint.startswith('workout_templates.')),
+            ('exercises.library', 'Exercise Library', endpoint.startswith('exercises.')),
+            ('workouts.stats', 'Statistics', endpoint == 'workouts.stats')
+        ] %}
+
+        {% set account_items = [
+            ('auth.profile', 'Settings', endpoint == 'auth.profile'),
+            ('auth.logout', 'Log Out', false)
+        ] %}
+    {% else %}
+        {% set nav_items = [
+            ('index', 'Dashboard', endpoint == 'index'),
+            ('guest.workout', 'Guest Workout', endpoint.startswith('guest.')),
+            ('exercises.library', 'Exercise Library', endpoint.startswith('exercises.'))
+        ] %}
+
+        {% set account_items = [
+            ('auth.login', 'Log In', endpoint == 'auth.login'),
+            ('auth.register', 'Sign Up', endpoint == 'auth.register')
+        ] %}
+    {% endif %}
+
+    <button type="button" class="sidebar-toggle" id="sidebar-toggle">
+        <svg width="20" height="20" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="18" x2="20" y2="18"/>
+        </svg>
+    </button>
+
+    <aside class="sidebar" id="sidebar">
+        <a class="sidebar-brand" href="{{ url_for('index') }}">🏋️ Gym Logger</a>
+
+        <div class="nav-label">Workspace</div>
+
+        <nav class="sidebar-links">
+            {% for route, label, active in nav_items %}
+                <a href="{{ url_for(route) }}"{% if active %} class="active" {% endif %}>
+                    {{ label }}
+                </a>
+            {% endfor %}
+        </nav>
+
+        <div class="sidebar-account">
+            <div class="nav-label">Account</div>
+
+            <nav class="sidebar-links">
+                {% for route, label, active in account_items %}
+                    <a href="{{ url_for(route) }}"{% if active %} class="active" {% endif %}>
+                        {{ label }}
+                    </a>
+                {% endfor %}
+            </nav>
         </div>
-    </nav>
+    </aside>
 
-    <main class="container">
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                <div class="flash-messages">
-                    {% for category, message in messages %}
-                        <div class="alert alert-{{ category }}">{{ message }}</div>
-                    {% endfor %}
-                </div>
-            {% endif %}
-        {% endwith %}
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
-        {% block content %}{% endblock %}
-    </main>
+    <div class="page-layout">
+        <header class="topbar">
+            <div class="page-indicator">
+                <a href="{{ url_for('index') }}">Gym Logger</a>
+                <span>/</span>
+                <strong>{{ self.title() | replace(' - Gym Logger', '') | trim }}</strong>
+            </div>
+        </header>
+
+        <main class="container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
 
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     {% block extra_js %}{% endblock %}

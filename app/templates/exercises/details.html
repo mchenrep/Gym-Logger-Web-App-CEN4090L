@@ -36,7 +36,7 @@
                     <h2>Personal Record</h2>
                     {% if best_set %}
                         <div class="record-value">
-                            <span>{{ best_set.weight }} <small>lbs</small></span>
+                            <span>{{ '%g'| format(best_set.weight) }} <small>lbs</small></span>
                             <span class="record-multiplier">&times;</span>
                             <span class="record-reps">{{ best_set.reps }} <small>reps</small></span>
                         </div>
@@ -53,10 +53,10 @@
                 {% endif %}
             </section>
 
-            <section class="card recent-sets-card">
+            <section class="recent-sets">
                 <h2>Recent Sets</h2>
                 {% if recent_sets %}
-                    <div class="table-wrap">
+                    <div class="card table-wrap">
                         <table>
                             <thead>
                                 <tr>
@@ -69,7 +69,7 @@
                                 {% for session, set_entry in recent_sets %}
                                     <tr>
                                         <td>{{ session.date.strftime("%b %d %Y") }}</td>
-                                        <td>{{ set_entry.weight }}</td>
+                                        <td>{{ '%g'| format(set_entry.weight) }}</td>
                                         <td>{{ set_entry.reps }}</td>
                                     </tr>
                                 {% endfor %}
@@ -78,7 +78,9 @@
                     </div>
 
                 {% else %}
-                    <p class="exercise-stat-message">No sets logged for this exercise yet.</p>
+                    <div class="card recent-sets-empty">
+                        <p class="exercise-stat-message">No sets logged for this exercise yet.</p>
+                    </div>
                 {% endif %}
             </section>
     {% endif %}

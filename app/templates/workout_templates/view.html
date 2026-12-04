@@ -3,28 +3,65 @@
 {% block title %}{{ template.name }} - Gym Logger{% endblock %}
 
 {% block content %}
-<div class="card">
-    <h1>{{ template.name }}</h1>
-    <ol>
-        {% for item in template.exercises %}
-            <li><strong>{{ item.exercise.name }}</strong> - {{ item.exercise.category }}, {{ item.exercise.muscle_group }}</li>
-        {% endfor %}
-    </ol>
+<div class="workout-templates template-detail">
+    <a class="back-link" href="{{ url_for('workout_templates.list_templates') }}">&larr; Back to my templates</a>
 
-    <div class="button-row">
-        <form method="POST" action="{{ url_for('workouts.new_workout') }}">
-            <input type="hidden" name="template_id" value="{{ template.id }}">
-            <button type="submit" class="btn btn-primary">Start this workout</button>
-        </form>
-        <a href="{{ url_for('workout_templates.edit_template', template_id=template.id) }}" class="btn btn-secondary">Edit</a>
-        <form method="POST" action="{{ url_for('workout_templates.duplicate_template', template_id=template.id) }}">
-            <button type="submit" class="btn btn-secondary">Duplicate</button>
-        </form>
+    <div class="page-header">
+        <h1>{{ template.name }}</h1>
+
+        <div class="button-row">
+            <a href="{{ url_for('workout_templates.edit_template', template_id=template.id) }}" class="btn btn-secondary">Edit</a>
+
+            <form method="POST" action="{{ url_for('workout_templates.duplicate_template', template_id=template.id) }}">
+                <button type="submit" class="btn btn-secondary">Duplicate</button>
+            </form>
+
+            <form method="POST" action="{{ url_for('workouts.new_workout') }}">
+                <input type="hidden" name="template_id" value="{{ template.id }}">
+                <button type="submit" class="btn btn-primary">Start this workout</button>
+            </form>
+        </div>
+    </div>
+
+    <section class="template-detail-exercises">
+        <h2>Exercises</h2>
+
+        <div class="card table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Exercise</th>
+                        <th>Muscle Group</th>
+                        <th>Category</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in template.exercises %}
+                        <tr class="exercise-row">
+                            <td>
+                                <a class="exercise-name" href="{{ url_for('exercises.detail', exercise_id=item.exercise.id) }}">
+                                    {{ item.exercise.name }}
+                                </a>
+                            </td>
+                            <td>{{ item.exercise.muscle_group }}</td>
+                            <td>{{ item.exercise.category }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="card template-delete-card">
+        <div>
+            <h3>Delete template</h3>
+            <p>Deleting this template will not affect previously logged workouts.</p>
+        </div>
+
         <form method="POST" action="{{ url_for('workout_templates.delete_template', template_id=template.id) }}"
               data-confirm="Delete this template? Workouts you already logged with it will be kept.">
-            <button type="submit" class="btn btn-secondary">Delete template</button>
+            <button type="submit" class="btn btn-danger">Delete template</button>
         </form>
     </div>
-    <p><a href="{{ url_for('workout_templates.list_templates') }}">Back to my templates</a></p>
 </div>
 {% endblock %}

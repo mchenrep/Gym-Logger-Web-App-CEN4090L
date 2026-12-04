@@ -3,81 +3,141 @@
 {% block title %}Dashboard - Gym Logger{% endblock %}
 
 {% block content %}
-<div class="dashboard-header card">
+<div class="dashboard">
+    <div class="page-header">
+        {% if current_user.is_authenticated %}
+            <h1>Dashboard</h1>
+            <p>Track your progress and log today's workout.</p>
+        {% else %}
+            <h1>Welcome to Gym Logger</h1>
+            <p>Log your workouts, build templates, and track your progress.</p>
+        {% endif %}
+    </div>
+
+    {% if current_user.is_authenticated and guest_set_count %}
+    <div class="alert alert-info guest-workout-alert">
+        <h2>Unsaved Guest Workout</h2>
+        <p>You have an unsaved guest workout ({{ guest_set_count }} set{{ '' if guest_set_count == 1 else 's' }}) from before you logged in. Save it to your account?</p>
+        <div class="button-row">
+            <form method="POST" action="{{ url_for('guest.save') }}">
+                <button type="submit">Save to my account</button>
+            </form>
+            <form method="POST" action="{{ url_for('guest.discard') }}" data-confirm="Discard the guest workout?">
+                <button type="submit" class="btn btn-secondary">Discard it</button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
+    <section class="card start-workout-card">
+        <div>
+            <h2>Ready for your next workout?</h2>
+            {% if current_user.is_authenticated %}
+                <p>Start an empty workout or choose one of your templates.</p>
+            {% else %}
+                <p>Try logging a workout without creating an account.</p>
+            {% endif %}
+        </div>
+
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('workouts.new_workout') }}" class="btn btn-primary">
+                Start Workout
+            </a>
+        {% else %}
+            <a href="{{ url_for('guest.workout') }}" class="btn btn-primary">
+                Try a Workout
+            </a>
+        {% endif %}
+    </section>
+
+    <section class="card exercise-shortcut">
+        <div>
+            <h2>Exercise Library</h2>
+            <p>Browse exercises by category and muscle group.</p>
+        </div>
+
+        <a href="{{ url_for('exercises.library') }}" class="btn btn-secondary">
+            Browse Exercises
+        </a>
+    </section>
+
     {% if current_user.is_authenticated %}
-        <h1>Welcome Back, {{ current_user.username }}!</h1>
-        <p>Track your progress and log today's workout.</p>
-        <div style="margin-top: 1rem;">
-            <a href="{{ url_for('workouts.new_workout') }}" class="btn btn-primary">+ Start Workout</a>
-            <a href="{{ url_for('exercises.library') }}" class="btn btn-secondary">Browse Exercises</a>
-        </div>
+        <section>
+            <div class="dashboard-section-header">
+                <h2>Recent Workouts</h2>
+                <a href="{{ url_for('workouts.history') }}">View History &rarr;</a>
+            </div>
+
+            {% if recent_workouts %}
+                <div class="card table-wrap">
+                    <table class="recent-workouts-table">
+                        <thead>
+                            <tr>
+                                <th>Workout</th>
+                                <th>Date</th>
+                                <th>Exercises</th>
+                                <th>Sets</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for workout in recent_workouts %}
+                                <tr class="workout-row">
+                                    <td>
+                                        <a class="workout-name" href="{{ url_for('workouts.view_workout', workout_id=workout.id) }}">
+                                            {{ workout.template.name if workout.template else 'Freestyle workout' }}
+                                        </a>
+                                    </td>
+                                    <td>{{ workout.date.strftime('%m/%d/%y') }}</td>
+                                    <td>{{ workout.sets|map(attribute='exercise_id')|unique|list|length }}</td>
+                                    <td>{{ workout.sets|length }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="card">
+                    <p>No workouts yet. Start your first one above!</p>
+                </div>
+            {% endif %}
+        </section>
+
+        <section class="quick-analytics">
+            <div class="dashboard-section-header">
+                <h2>Quick Analytics</h2>
+                <a href="{{ url_for('workouts.stats') }}">View Statistics &rarr;</a>
+            </div>
+
+            {% if quick_stats %}
+                <div class="quick-analytics-grid">
+                    <div class="card quick-stat">
+                        <p class="quick-stat-label">Workouts this week</p>
+                        <p class="quick-stat-value" id="quick-workouts-week">{{ quick_stats.workouts_this_week }}</p>
+                    </div>
+
+                    <div class="card quick-stat">
+                        <p class="quick-stat-label">Total volume</p>
+                        <p class="quick-stat-value" id="quick-total-volume">{{ "{:,.0f}".format(quick_stats.total_volume) }} lbs</p>
+                    </div>
+                </div>
+            {% else %}
+                <div class="card quick-analytics-empty">
+                    <p>No stats yet. Log your first workout and your numbers will show up here.</p>
+                </div>
+            {% endif %}
+        </section>
+
     {% else %}
-        <h1>Welcome to Gym Logger</h1>
-        <p>Log your workouts, build templates, and track your progress. Try it out without an account, or sign up to save everything.</p>
-        <div style="margin-top: 1rem;">
-            <a href="{{ url_for('guest.workout') }}" class="btn btn-primary">Try a Workout (no account)</a>
-            <a href="{{ url_for('exercises.library') }}" class="btn btn-secondary">Browse Exercises</a>
-            <a href="{{ url_for('auth.register') }}" class="btn btn-secondary">Sign Up</a>
-            <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">Log In</a>
-        </div>
+        <section class="card">
+            <h2>Get more out of Gym Logger</h2>
+            <p>Create an account to save your workouts, build reusable workout templates, and track your progress over time.</p>
+
+            <div class="button-row">
+                <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Sign Up</a>
+                <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">Log In</a>
+            </div>
+        </section>
     {% endif %}
 </div>
-
-{% if current_user.is_authenticated and guest_set_count %}
-<div class="alert alert-info">
-    <p>You have an unsaved guest workout ({{ guest_set_count }} set{{ '' if guest_set_count == 1 else 's' }}) from before you logged in. Save it to your account?</p>
-    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-        <form method="POST" action="{{ url_for('guest.save') }}">
-            <button type="submit">Save to my account</button>
-        </form>
-        <form method="POST" action="{{ url_for('guest.discard') }}" data-confirm="Discard the guest workout?">
-            <button type="submit" class="btn btn-secondary">Discard it</button>
-        </form>
-    </div>
-</div>
-{% endif %}
-
-{% if current_user.is_authenticated %}
-<div class="dashboard-grid">
-    <section class="card">
-        <h2>Recent Workouts</h2>
-        {% if recent_workouts %}
-            <ul>
-                {% for workout in recent_workouts %}
-                    <li>
-                        <a href="{{ url_for('workouts.view_workout', workout_id=workout.id) }}">
-                            <strong>{{ workout.template.name if workout.template else 'Freestyle workout' }}</strong>
-                        </a>
-                        - {{ workout.date.strftime('%Y-%m-%d') }}
-                        ({{ workout.sets|length }} set{{ '' if workout.sets|length == 1 else 's' }})
-                    </li>
-                {% endfor %}
-            </ul>
-            <p><a href="{{ url_for('workouts.history') }}">View full history</a></p>
-        {% else %}
-            <p>No workouts yet. Start your first one above!</p>
-        {% endif %}
-    </section>
-
-    <section class="card">
-        <h2>Quick Analytics</h2>
-        <p>Review your progress in the <a href="{{ url_for('workouts.stats') }}">Stats section</a>.</p>
-        {% if quick_stats %}
-            <div style="display: flex; flex-wrap: wrap; gap: 1.5rem;">
-                <div>
-                    <p style="color: var(--text-dim); margin: 0;">Workouts this week</p>
-                    <p id="quick-workouts-week" style="font-size: 2rem; font-weight: bold; color: var(--primary-color); margin: 0.25rem 0;">{{ quick_stats.workouts_this_week }}</p>
-                </div>
-                <div>
-                    <p style="color: var(--text-dim); margin: 0;">Total volume</p>
-                    <p id="quick-total-volume" style="font-size: 2rem; font-weight: bold; color: var(--primary-color); margin: 0.25rem 0;">{{ "{:,.0f}".format(quick_stats.total_volume) }} lbs</p>
-                </div>
-            </div>
-            <p><a href="{{ url_for('workouts.stats') }}">See all stats</a></p>
-        {% else %}
-            <p>No stats yet. Log your first workout and your numbers will show up here.</p>
-        {% endif %}
-    </section>
-</div>
-{% endif %}
 {% endblock %}
