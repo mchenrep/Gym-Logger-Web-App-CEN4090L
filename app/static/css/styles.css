@@ -892,7 +892,8 @@ tbody tr:hover {
 */
 .exercise-detail .back-link,
 .template-detail .back-link,
-.workout-template-form .back-link {
+.workout-template-form .back-link,
+.start-workout .back-link {
   font-size: 13px;
   margin-bottom: 18px;
   display: inline-block;
@@ -900,7 +901,9 @@ tbody tr:hover {
 }
 
 .exercise-detail .back-link:hover,
-.template-detail .back-link {
+.template-detail .back-link:hover,
+.workout-template-form .back-link:hover,
+.start-workout .back-link:hover {
   color: var(--text);
 }
 
@@ -1522,5 +1525,64 @@ tbody tr:hover {
 }
 
 .workout-history-empty a:hover {
+  text-decoration: underline;
+}
+
+/*
+---- Start Workout CSS ----
+*/
+.start-workout {
+  width: calc(100% - 32px);
+  max-width: 560px;
+  margin: 32px auto 48px;
+}
+
+.start-workout .page-header {
+  margin-bottom: 24px;
+}
+
+.start-workout .page-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.start-workout .card {
+  margin: 0;
+  padding: 24px;
+}
+
+.start-workout .stacked-form {
+  gap: 20px;
+}
+
+.start-workout select {
+  width: 100%;
+  font-weight: 400;
+}
+
+.start-workout .stacked-form .btn {
+  width: 100%;
+}
+
+.start-workout-footer {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+  text-align: right;
+}
+
+.start-workout-footer p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.start-workout-footer a {
+  color: var(--blue-light);
+}
+
+.start-workout-footer a:hover {
   text-decoration: underline;
 }

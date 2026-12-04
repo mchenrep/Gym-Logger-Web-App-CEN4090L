@@ -3,27 +3,39 @@
 {% block title %}Start Workout - Gym Logger{% endblock %}
 
 {% block content %}
-<div class="card">
-    <h2>Start a workout</h2>
-    <form method="POST" class="stacked-form">
-        {# 27: keep the exercise id when the workout form is submitted #}
-        {% if exercise_id %}
-            <input type="hidden" name="exercise_id" value="{{ exercise_id }}">
-        {% endif %}
-        <label>Template (optional)
-            <select name="template_id">
-                <option value="">No template (empty workout)</option>
-                {% for template in templates %}
-                    <option value="{{ template.id }}">{{ template.name }}</option>
-                {% endfor %}
-            </select>
-        </label>
-        <button type="submit">Start workout</button>
-    </form>
-    {% if templates %}
-        <p><a href="{{ url_for('workout_templates.list_templates') }}">Manage my templates</a></p>
-    {% else %}
-        <p>No templates yet? <a href="{{ url_for('workout_templates.new_template') }}">Create one</a> to reuse your routine.</p>
-    {% endif %}
+<div class="start-workout">
+    <a class="back-link" href="{{ url_for('workouts.history') }}">&larr; Back to workout history</a>
+
+    <div class="page-header">
+        <h1>Start a workout</h1>
+    </div>
+
+    <div class="card">
+        <form method="POST" class="stacked-form">
+            {# 27: keep the exercise id when the workout form is submitted #}
+            {% if exercise_id %}
+                <input type="hidden" name="exercise_id" value="{{ exercise_id }}">
+            {% endif %}
+
+            <label>Template (optional)
+                <select name="template_id">
+                    <option value="">No template (empty workout)</option>
+                    {% for template in templates %}
+                        <option value="{{ template.id }}">{{ template.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <button type="submit" class="btn btn-primary">Start workout</button>
+        </form>
+
+        <div class="start-workout-footer">
+            {% if templates %}
+                <p><a href="{{ url_for('workout_templates.list_templates') }}">Manage my templates</a></p>
+            {% else %}
+                <p>No templates yet? <a href="{{ url_for('workout_templates.new_template') }}">Create one</a> to reuse your routine.</p>
+            {% endif %}
+        </div>
+    </div>
 </div>
 {% endblock %}
