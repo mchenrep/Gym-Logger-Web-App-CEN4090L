@@ -2,7 +2,7 @@
     color-scheme: dark;
 
     /* Main Color Variables */
-    --bg: #0d0d0d0f;
+    --bg: #121212;
     --nav-bg: #111113;
     
     --text: #f2f2f3;
@@ -132,7 +132,7 @@ a {
   min-height: 64px;
   padding: 12px 24px;
 
-  background: #0d0d0f;
+  background: var(--nav-bg);
   border-bottom: 1px solid var(--border-color);
 }
 
