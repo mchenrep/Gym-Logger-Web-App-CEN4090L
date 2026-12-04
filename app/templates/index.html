@@ -103,23 +103,28 @@
             {% endif %}
         </section>
 
-        <section class="card">
-            <h2>Quick Analytics</h2>
-            <p>Review your progress in the <a href="{{ url_for('workouts.stats') }}">Stats section</a>.</p>
+        <section class="quick-analytics">
+            <div class="dashboard-section-header">
+                <h2>Quick Analytics</h2>
+                <a href="{{ url_for('workouts.stats') }}">View Statistics &rarr;</a>
+            </div>
+
             {% if quick_stats %}
-                <div style="display: flex; flex-wrap: wrap; gap: 1.5rem;">
-                    <div>
-                        <p style="color: var(--text-dim); margin: 0;">Workouts this week</p>
-                        <p id="quick-workouts-week" style="font-size: 2rem; font-weight: bold; color: var(--primary-color); margin: 0.25rem 0;">{{ quick_stats.workouts_this_week }}</p>
+                <div class="quick-analytics-grid">
+                    <div class="card quick-stat">
+                        <p class="quick-stat-label">Workouts this week</p>
+                        <p class="quick-stat-value" id="quick-workouts-week">{{ quick_stats.workouts_this_week }}</p>
                     </div>
-                    <div>
-                        <p style="color: var(--text-dim); margin: 0;">Total volume</p>
-                        <p id="quick-total-volume" style="font-size: 2rem; font-weight: bold; color: var(--primary-color); margin: 0.25rem 0;">{{ "{:,.0f}".format(quick_stats.total_volume) }} lbs</p>
+
+                    <div class="card quick-stat">
+                        <p class="quick-stat-label">Total volume</p>
+                        <p class="quick-stat-value" id="quick-total-volume">{{ "{:,.0f}".format(quick_stats.total_volume) }} lbs</p>
                     </div>
                 </div>
-                <p><a href="{{ url_for('workouts.stats') }}">See all stats</a></p>
             {% else %}
-                <p>No stats yet. Log your first workout and your numbers will show up here.</p>
+                <div class="card quick-analytics-empty">
+                    <p>No stats yet. Log your first workout and your numbers will show up here.</p>
+                </div>
             {% endif %}
         </section>
 
