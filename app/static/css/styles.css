@@ -1119,16 +1119,18 @@ tbody tr:hover {
   text-align: center;
 }
 
-.stats-empty h2 {
-  margin: 0 0 8px;
-  font-size: 17px;
-  font-weight: 600;
-}
-
 .stats-empty p {
-  margin: 0 0 16px;
+  margin: 0;
   color: var(--text-dim);
   font-size: 14px;
+}
+
+.stats-empty a {
+  color: var(--blue-light);
+}
+
+.stats-empty a:hover {
+  text-decoration: underline;
 }
 
 .statistics .stats-grid {

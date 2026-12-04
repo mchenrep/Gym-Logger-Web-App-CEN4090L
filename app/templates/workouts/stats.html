@@ -11,9 +11,7 @@
 
     {% if total_workouts == 0 %}
         <div class="card stats-empty">
-            <h2>No stats yet</h2>
-            <p>Log your first workout to start tracking your progress.</p>
-            <a href="{{ url_for('workouts.new_workout') }}" class="btn btn-primary">Start Workout</a>
+            <p>No stats yet. <a href="{{ url_for('workouts.new_workout') }}">Log your first workout</a> and your totals, weekly activity and personal records will show up here.</p>
         </div>
     {% else %}
         <div class="stats-summary">
