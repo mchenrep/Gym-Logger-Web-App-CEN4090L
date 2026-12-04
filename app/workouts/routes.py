@@ -8,6 +8,7 @@ INCREMENT 2 (owner: John) - richer statistics ("EDA"):
 """
 
 import math
+from datetime import datetime, timedelta, timezone
 
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_login import login_required, current_user
@@ -17,6 +18,10 @@ from app.models import Exercise, WorkoutSession, WorkoutTemplate, SetEntry
 from app.workouts import analytics
 
 workouts_bp = Blueprint("workouts", __name__, url_prefix="/workouts")
+
+# #52: workouts have no "finish" button, so one counts as in progress (and shows the workout + rest
+# timers) for this long after it was started. Older workouts are just history, so no timers.
+ACTIVE_WORKOUT_WINDOW = timedelta(hours=6)
 
 @workouts_bp.route("/")
 @login_required
@@ -97,6 +102,9 @@ def view_workout(workout_id):
     else:
         default_exercise_id = template_exercises[0].exercise_id if template_exercises else None
 
+    # #52: workout.date is stored in UTC without a timezone, so compare it to "now" in UTC
+    timers_active = datetime.now(timezone.utc).replace(tzinfo=None) - workout.date < ACTIVE_WORKOUT_WINDOW
+
     return render_template(
         "workouts/view.html",
         workout=workout,
@@ -106,6 +114,7 @@ def view_workout(workout_id):
         done_ids=done_ids,
         last_set=last_set,
         default_exercise_id=default_exercise_id,
+        timers_active=timers_active,
     )
 
 @workouts_bp.route("/<int:workout_id>/sets", methods=["POST"])

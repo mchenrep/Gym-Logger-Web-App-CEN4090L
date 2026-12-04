@@ -1963,3 +1963,75 @@ tbody tr:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/*
+---- Workout + Rest Timers CSS (#52) ----
+Timer card on the workout page and the guest workout page (templates/workouts/_timers.html).
+*/
+.workout-detail .workout-timers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.timer-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 16px;
+  background: var(--table-header-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  transition: border-color 0.2s ease;
+}
+
+.timer-label {
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.timer-value {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-note {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.rest-timer .button-row {
+  margin-top: 8px;
+}
+
+/* Not resting: the number shows the chosen rest length, dimmed */
+.workout-timers.rest-idle .rest-timer .timer-value {
+  color: var(--text-dim);
+}
+
+/* Rest is over */
+.workout-timers.rest-done .rest-timer {
+  border-color: #30d158;
+}
+
+.workout-timers.rest-done .rest-timer .timer-value,
+.workout-timers.rest-done .rest-timer .timer-note {
+  color: #30d158;
+}
+
+.rest-timer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .workout-detail .workout-timers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

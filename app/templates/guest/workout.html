@@ -89,6 +89,10 @@
                 </p>
             </section>
         {% else %}
+            {% with started_at=summary.started_at, timer_key='guest-' ~ summary.started_at.strftime('%Y%m%d%H%M%S') %}
+                {% include "workouts/_timers.html" %}
+            {% endwith %}
+
             <section class="card workout-log-card">
                 <h2>Log a set</h2>
 
