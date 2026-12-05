@@ -1,25 +1,33 @@
-app = "gym-logger-cen4090l"   # change to whatever name `flyctl launch` gives you
-primary_region = "iad"        # pick the region closest to you (iad = Virginia)
+# fly.toml app configuration file generated for gym-logger-web-app-cen4090l on 2026-12-05T00:07:41Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'gym-logger-web-app-cen4090l'
+primary_region = 'iad'
 
 [build]
-
 [env]
-  PORT = "8080"
-  # DATABASE_URL points SQLite at the persistent volume mounted below.
-  DATABASE_URL = "sqlite:////data/workout.db"
+  DATABASE_URL = 'sqlite:////data/workout.db'
+  PORT = '8080'
 
 [[mounts]]
-  source = "data"             # created once with: flyctl volumes create data --size 1
-  destination = "/data"       # survives restarts and redeploys
+  source = 'data'
+  destination = '/data'
 
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = false  # keep the one instance running so the SQLite file stays mounted
+  auto_stop_machines = 'off'
   auto_start_machines = true
   min_machines_running = 1
 
-[[http_service.checks]]
-  path = "/"
-  interval = "30s"
-  timeout = "5s"
+  [[http_service.checks]]
+    interval = '30s'
+    timeout = '5s'
+    path = '/'
+
+[[vm]]
+  memory = '256mb'
+  cpu_kind = 'shared'
+  cpus = 1
