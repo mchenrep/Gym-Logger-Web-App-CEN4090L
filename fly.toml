@@ -1,0 +1,25 @@
+app = "gym-logger-cen4090l"   # change to whatever name `flyctl launch` gives you
+primary_region = "iad"        # pick the region closest to you (iad = Virginia)
+
+[build]
+
+[env]
+  PORT = "8080"
+  # DATABASE_URL points SQLite at the persistent volume mounted below.
+  DATABASE_URL = "sqlite:////data/workout.db"
+
+[[mounts]]
+  source = "data"             # created once with: flyctl volumes create data --size 1
+  destination = "/data"       # survives restarts and redeploys
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false  # keep the one instance running so the SQLite file stays mounted
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[http_service.checks]]
+  path = "/"
+  interval = "30s"
+  timeout = "5s"
