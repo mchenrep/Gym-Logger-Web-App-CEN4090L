@@ -3,6 +3,12 @@
 A Flask web app for logging workouts and building reusable workout templates.
 Stack: Flask, Flask-SQLAlchemy, Flask-Login, Jinja2 templates, SQLite (Postgres optional).
 
+## Live Demo
+
+**[Gym Logger – Open Live Application](https://gym-logger-web-app-cen4090l.fly.dev)**
+
+The application is deployed on Fly.io and can be accessed directly through the link above.
+
 ## Run it (5 minutes)
 
 ```bash
