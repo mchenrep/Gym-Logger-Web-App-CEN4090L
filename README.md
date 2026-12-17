@@ -1,13 +1,7 @@
 # Workout Tracker + Gym Log
 
 A Flask web app for logging workouts and building reusable workout templates.
-Stack: Flask, Flask-SQLAlchemy, Flask-Login, Jinja2 templates, SQLite (Postgres optional).
-
-## Live Demo
-
-**[Gym Logger – Open Live Application](https://gym-logger-web-app-cen4090l.fly.dev)**
-
-The application is deployed on Fly.io and can be accessed directly through the link above.
+Stack: Flask, Flask-SQLAlchemy, Flask-Login, Jinja2 templates, SQLite locally, PostgreSQL in deployment.
 
 ## Run it (5 minutes)
 
@@ -24,6 +18,34 @@ No database install needed: tables are created automatically in a local `workout
 If you change a column in `app/models.py`, delete `workout.db`, then run `python seed.py` again.
 
 Run the tests: `pytest`
+
+## Deploy for free with Render and Neon
+
+Use Render's free web service for the Flask app and [Neon's free PostgreSQL plan](https://neon.com/pricing)
+for persistent data. Render's free PostgreSQL instances expire after 30 days, so this app intentionally
+uses Neon instead. Neon Free may suspend its database compute after inactivity, and Render spins down
+the web service after 15 minutes without traffic; the first request afterward can be slow. Render's
+free service has an ephemeral filesystem, so do not use a local SQLite database for deployed data.
+
+Create a Neon project, copy its pooled PostgreSQL connection string, and rotate the role password if
+the connection string has previously been shared. Keep the connection string private. Before deploying
+the app, migrate the local SQLite database into the empty Neon database:
+
+```powershell
+$env:DATABASE_URL = "paste-the-Neon-connection-string-here"
+python migrate_db.py data/workout.db
+```
+
+The migration creates the current schema, copies rows in foreign-key order, preserves IDs and
+relationships, and advances PostgreSQL ID sequences. It refuses to run if the target already has any
+application tables. The Fly-hosted database cannot be exported without access to that Fly account; this
+command migrates the local repo's `data/workout.db`. Keep the SQLite source unchanged until the import
+has been checked.
+
+After verifying the import, connect the GitHub repository to Render and create a Blueprint using
+`render.yaml`. The Blueprint provisions a free web service, generates a `SECRET_KEY`, and prompts for
+`DATABASE_URL`. Use the same Neon connection string. Do not commit the connection string; Render stores
+it as an environment secret.
 
 ## How the code is organized
 

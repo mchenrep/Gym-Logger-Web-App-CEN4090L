@@ -3,6 +3,4 @@ Flask-SQLAlchemy==3.1.1
 Flask-Login==0.6.3
 gunicorn==22.0.0
 pytest==8.2.0
-
-# For PostgreSQL (see README):
-# psycopg2-binary==2.9.9
+psycopg2-binary==2.9.13
